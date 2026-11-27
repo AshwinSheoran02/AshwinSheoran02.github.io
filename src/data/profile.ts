@@ -521,6 +521,40 @@ export const projects = [
     ],
     exhibit: "screen",
   },
+  {
+    id: "total-football",
+    kind: "game",
+    title: "Total Football",
+    navLabel: "Total Football",
+    medium: "Browser football game · built with three.js",
+    url: "https://ashwin.top/Total-Football/",
+    summary:
+      "Eleven-a-side football in the browser, played under a golden-hour sun. The demo match is Barcelona against Real Madrid with the 2026-27 squads.",
+    details: [
+      "Ball physics with drag, swerve, bounces, posts and a net that holds the ball.",
+      "Team AI that finds space, makes runs, presses and covers, on three difficulty levels.",
+      "Fouls, offsides, corners, free kicks, penalties, halves and goal replays.",
+      "EA FC style controls on keyboard or an Xbox controller, plus a phone layout.",
+    ],
+    exhibit: "screen",
+  },
+  {
+    id: "casino-game",
+    kind: "game",
+    title: "Card Night Trainer",
+    navLabel: "Poker & Blackjack Trainer",
+    medium: "Browser card game · poker and blackjack with a live coach",
+    url: "https://ashwin.top/casino-game/",
+    summary:
+      "Practice Texas Hold'em and Blackjack with a coach at your shoulder that explains every decision.",
+    details: [
+      "No-limit Hold'em against five bots. The coach suggests fold, check, call or raise from pot odds and shows your win chance.",
+      "Blackjack with 6 decks, dealer stands on 17 and blackjack pays 3 to 2. The coach plays basic strategy and shows your bust chance.",
+      "A rules section with hand rankings, betting, pot odds and a blackjack strategy chart.",
+      "Works on phone and desktop.",
+    ],
+    exhibit: "screen",
+  },
 ] as const satisfies readonly Project[];
 
 export const projectsSection = {

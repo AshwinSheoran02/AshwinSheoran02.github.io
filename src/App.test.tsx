@@ -82,6 +82,14 @@ describe("ashwin.top", () => {
       "href",
       "https://ashwin.top/ridgeline-game/",
     );
+    expect(screen.getByRole("link", { name: /PLAY GAME.*Total Football/ })).toHaveAttribute(
+      "href",
+      "https://ashwin.top/Total-Football/",
+    );
+    expect(screen.getByRole("link", { name: /PLAY GAME.*Poker & Blackjack Trainer/ })).toHaveAttribute(
+      "href",
+      "https://ashwin.top/casino-game/",
+    );
   });
 
   it("keeps the CV and LinkedIn links", () => {
