@@ -527,7 +527,7 @@ export const projects = [
     title: "Total Football",
     navLabel: "Total Football",
     medium: "Browser football game · built with three.js",
-    url: "https://ashwin.top/Total-Football/",
+    url: "https://ashwin.top/total-football/",
     summary:
       "Eleven-a-side football in the browser, played under a golden-hour sun. The demo match is Barcelona against Real Madrid with the 2026-27 squads.",
     details: [

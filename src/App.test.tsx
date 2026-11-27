@@ -84,7 +84,7 @@ describe("ashwin.top", () => {
     );
     expect(screen.getByRole("link", { name: /PLAY GAME.*Total Football/ })).toHaveAttribute(
       "href",
-      "https://ashwin.top/Total-Football/",
+      "https://ashwin.top/total-football/",
     );
     expect(screen.getByRole("link", { name: /PLAY GAME.*Poker & Blackjack Trainer/ })).toHaveAttribute(
       "href",
