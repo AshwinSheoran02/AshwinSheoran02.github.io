@@ -305,6 +305,114 @@ function cardNight(g: CanvasRenderingContext2D, w: number, h: number) {
   g.fillText("Card Night", 44, h * 0.94);
 }
 
+/** Silent Orbit: a white-hot thermal frame looking down on a compound, with the gunship reticle. */
+function silentOrbit(g: CanvasRenderingContext2D, w: number, h: number) {
+  const rand = seeded(91);
+  g.fillStyle = "#4a4c4a";
+  g.fillRect(0, 0, w, h);
+  // Ground grain.
+  for (let i = 0; i < 2600; i += 1) {
+    const v = 50 + Math.floor(rand() * 50);
+    g.fillStyle = `rgba(${v},${v},${v},0.35)`;
+    g.fillRect(rand() * w, rand() * h, 2 + rand() * 6, 2 + rand() * 6);
+  }
+  // A dirt road crossing the frame.
+  g.strokeStyle = "#8d8f8a";
+  g.lineWidth = 34;
+  g.beginPath();
+  g.moveTo(-40, h * 0.86);
+  g.bezierCurveTo(w * 0.3, h * 0.7, w * 0.45, h * 0.95, w + 40, h * 0.62);
+  g.stroke();
+  // Cool tree canopies in clumps around the compound.
+  const clumps: [number, number][] = [[0.08, 0.2], [0.17, 0.45], [0.9, 0.18], [0.86, 0.5], [0.12, 0.05], [0.95, 0.85], [0.6, 0.92]];
+  for (const [cx0, cy0] of clumps) {
+    for (let i = 0; i < 26; i += 1) {
+      const a = rand() * Math.PI * 2;
+      const d = Math.sqrt(rand()) * 80;
+      const r = 10 + rand() * 14;
+      g.fillStyle = `rgba(${18 + rand() * 14},${19 + rand() * 14},${18 + rand() * 14},0.95)`;
+      g.beginPath();
+      g.arc(w * cx0 + Math.cos(a) * d, h * cy0 + Math.sin(a) * d * 0.8, r, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  // Compound wall.
+  g.strokeStyle = "#b9bbb6";
+  g.lineWidth = 6;
+  g.strokeRect(w * 0.31, h * 0.09, w * 0.46, h * 0.5);
+  // Houses: bright roofs, dark shadow sides.
+  const houses: [number, number, number, number][] = [
+    [0.35, 0.14, 0.1, 0.12], [0.5, 0.13, 0.08, 0.1], [0.63, 0.16, 0.1, 0.11],
+    [0.36, 0.38, 0.08, 0.12], [0.6, 0.4, 0.12, 0.13],
+  ];
+  for (const [x, y, hw, hh] of houses) {
+    g.fillStyle = "#141514";
+    g.fillRect(w * x + 10, h * y + 12, w * hw, h * hh);
+    g.fillStyle = "#c7c9c4";
+    g.fillRect(w * x, h * y, w * hw, h * hh);
+    g.fillStyle = "#9fa19c";
+    g.fillRect(w * x + 8, h * y + 8, w * hw - 16, h * hh - 16);
+  }
+  // Hot targets: a convoy on the road and a burning house.
+  for (let i = 0; i < 4; i += 1) {
+    const t = 0.18 + i * 0.07;
+    g.save();
+    g.translate(w * t, h * (0.82 - i * 0.018));
+    g.rotate(-0.25);
+    g.fillStyle = "#ffffff";
+    g.shadowColor = "#ffffff";
+    g.shadowBlur = 14;
+    g.fillRect(-18, -8, 36, 16);
+    g.restore();
+  }
+  const fire = g.createRadialGradient(w * 0.66, h * 0.45, 4, w * 0.66, h * 0.45, 90);
+  fire.addColorStop(0, "rgba(255,255,255,1)");
+  fire.addColorStop(0.35, "rgba(255,255,255,0.55)");
+  fire.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = fire;
+  g.fillRect(w * 0.66 - 90, h * 0.45 - 90, 180, 180);
+  // Scanlines.
+  g.fillStyle = "rgba(0,0,0,0.12)";
+  for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1);
+  // Reticle and heading ladder.
+  const cx = w * 0.66;
+  const cy = h * 0.45;
+  g.strokeStyle = "rgba(240,244,238,0.9)";
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(40, cy); g.lineTo(cx - 60, cy);
+  g.moveTo(cx + 60, cy); g.lineTo(w - 40, cy);
+  g.moveTo(cx, 20); g.lineTo(cx, cy - 60);
+  g.moveTo(cx, cy + 60); g.lineTo(cx, h * 0.7);
+  for (let x = 80; x < w - 40; x += 60) { if (Math.abs(x - cx) > 70) { g.moveTo(x, cy - 6); g.lineTo(x, cy + 6); } }
+  const b = 30;
+  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+    g.moveTo(cx + sx * b, cy + sy * (b - 12)); g.lineTo(cx + sx * b, cy + sy * b); g.lineTo(cx + sx * (b - 12), cy + sy * b);
+  }
+  g.stroke();
+  // Red target markers.
+  g.fillStyle = "#ff3b30";
+  for (const [x, y] of [[0.18, 0.77], [0.25, 0.75], [0.66, 0.38], [0.4, 0.33]]) {
+    g.beginPath();
+    g.moveTo(w * x - 9, h * y - 16); g.lineTo(w * x + 9, h * y - 16); g.lineTo(w * x, h * y - 4);
+    g.fill();
+  }
+  // Title block.
+  const shade = g.createLinearGradient(0, h * 0.62, 0, h);
+  shade.addColorStop(0, "rgba(8,10,8,0)");
+  shade.addColorStop(1, "rgba(8,10,8,0.9)");
+  g.fillStyle = shade;
+  g.fillRect(0, h * 0.62, w, h * 0.38);
+  g.fillStyle = "#ff3b30";
+  g.fillRect(48, h * 0.8, 40, 5);
+  g.fillStyle = "#e9b62e";
+  g.font = `700 ${h * 0.04}px ${FONT}`;
+  g.fillText("DRONE GUNSHIP · RANDOM MAPS · DESTRUCTIBLE", 102, h * 0.816);
+  g.fillStyle = "#f2f4ee";
+  g.font = `800 ${h * 0.13}px ${FONT}`;
+  g.fillText("Silent Orbit", 44, h * 0.95);
+}
+
 function generic(g: CanvasRenderingContext2D, w: number, h: number, project: Project) {
   const background = g.createLinearGradient(0, 0, w, h);
   background.addColorStop(0, "#06102c");
@@ -327,6 +435,7 @@ export function posterTexture(project: Project): CanvasTexture {
   if (project.id === "ridgeline") ridgeline(g, canvas.width, canvas.height);
   else if (project.id === "total-football") totalFootball(g, canvas.width, canvas.height);
   else if (project.id === "casino-game") cardNight(g, canvas.width, canvas.height);
+  else if (project.id === "silent-orbit") silentOrbit(g, canvas.width, canvas.height);
   else generic(g, canvas.width, canvas.height, project);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;

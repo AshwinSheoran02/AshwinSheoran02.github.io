@@ -90,6 +90,10 @@ describe("ashwin.top", () => {
       "href",
       "https://ashwin.top/casino-game/",
     );
+    expect(screen.getByRole("link", { name: /PLAY GAME.*Silent Orbit Drone Game/ })).toHaveAttribute(
+      "href",
+      "https://ashwin.top/predator-uav-drone-game/",
+    );
   });
 
   it("keeps the CV and LinkedIn links", () => {

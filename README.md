@@ -144,8 +144,9 @@ tests, builds `dist/` and deploys it with GitHub Actions after a push to
 `main`. The custom domain and HTTPS are configured on the repository; nothing in
 this project changes them.
 
-The games at `/harry-potter/` and `/pool-game/` are separate GitHub Pages
-project sites. This site deliberately ships no `404.html`, no redirects and no
+The games at `/harry-potter/`, `/pool-game/`, `/ridgeline-game/`,
+`/total-football/`, `/casino-game/` and `/predator-uav-drone-game/` are separate
+GitHub Pages project sites. This site deliberately ships no `404.html`, no redirects and no
 client-side routing, so those paths are never intercepted (a browser test
 checks the build output for this).
 

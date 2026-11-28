@@ -555,6 +555,23 @@ export const projects = [
     ],
     exhibit: "screen",
   },
+  {
+    id: "silent-orbit",
+    kind: "game",
+    title: "Silent Orbit",
+    navLabel: "Silent Orbit Drone Game",
+    medium: "Browser drone gunship game · built with three.js",
+    url: "https://ashwin.top/predator-uav-drone-game/",
+    summary:
+      "You fly the thermal camera of a drone circling an enemy compound and take it apart one target at a time. Every sortie is a new map.",
+    details: [
+      "Each map is generated from a code: forest valley, desert or highlands, at a different time of day.",
+      "Buildings are made of blocks with physics. Knock out a wall and the roof caves in.",
+      "Cannon, missiles that follow the crosshair and guided bombs, against a convoy, tanks, AA guns and a helicopter that fire back.",
+      "White-hot thermal or colour camera, three zoom levels, and keyboard, trackpad, mouse or touch controls.",
+    ],
+    exhibit: "screen",
+  },
 ] as const satisfies readonly Project[];
 
 export const projectsSection = {

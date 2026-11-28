@@ -92,7 +92,9 @@ export const PRESENTATION = { x: 0, z: 30 } as const;
 
 export function projectPosition(index: number) {
   const offset = index - (projects.length - 1) / 2;
-  return { x: offset * 15, z: 50 + Math.abs(offset) * 1.5 };
+  // 15 m apart up to five stages; closer together beyond that so the outer ones stay inside the rope.
+  const spacing = Math.min(15, 60 / Math.max(1, projects.length - 1));
+  return { x: offset * spacing, z: 50 + Math.abs(offset) * spacing * 0.1 };
 }
 
 export interface Keyframe {
