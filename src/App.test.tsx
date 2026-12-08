@@ -94,6 +94,10 @@ describe("ashwin.top", () => {
       "href",
       "https://ashwin.top/predator-uav-drone-game/",
     );
+    expect(screen.getByRole("link", { name: /PLAY GAME.*Volley Tanks/ })).toHaveAttribute(
+      "href",
+      "https://ashwin.top/tank-2d-game/",
+    );
   });
 
   it("keeps the CV and LinkedIn links", () => {

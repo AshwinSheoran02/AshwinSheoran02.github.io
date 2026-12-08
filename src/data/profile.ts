@@ -572,6 +572,23 @@ export const projects = [
     ],
     exhibit: "screen",
   },
+  {
+    id: "volley-tanks",
+    kind: "game",
+    title: "Volley Tanks",
+    navLabel: "Volley Tanks",
+    medium: "Browser artillery game · PC and phone",
+    url: "https://ashwin.top/tank-2d-game/",
+    summary:
+      "A Pocket Tanks style artillery duel where every shot digs into the ground. Blow the hill out from under the other tank and watch it fall.",
+    details: [
+      "Destructible ground: craters, collapsing dirt, and tanks that fall into holes or slide down steep slopes.",
+      "15 weapons, from bouncers and napalm to air strikes and a nuke, plus supply drops and explosive barrels.",
+      "A 12-level campaign with perks you keep, quick matches against four CPU levels, or 2 players on one device.",
+      "Point and click to fire on PC, drag and let go on a phone.",
+    ],
+    exhibit: "screen",
+  },
 ] as const satisfies readonly Project[];
 
 export const projectsSection = {

@@ -413,6 +413,127 @@ function silentOrbit(g: CanvasRenderingContext2D, w: number, h: number) {
   g.fillText("Silent Orbit", 44, h * 0.95);
 }
 
+/** Volley Tanks: two tanks on layered hills at dusk, a shell arcing over a fresh crater. */
+function volleyTanks(g: CanvasRenderingContext2D, w: number, h: number) {
+  const rand = seeded(57);
+  const sky = g.createLinearGradient(0, 0, 0, h * 0.75);
+  sky.addColorStop(0, "#140b2e");
+  sky.addColorStop(0.35, "#3b1752");
+  sky.addColorStop(0.7, "#b4466a");
+  sky.addColorStop(1, "#f6a35a");
+  g.fillStyle = sky;
+  g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i += 1) {
+    g.fillStyle = `rgba(255,255,255,${0.2 + rand() * 0.6})`;
+    g.fillRect(rand() * w, rand() * h * 0.35, 2, 2);
+  }
+  // Low sun with a glow.
+  const sun = g.createRadialGradient(w * 0.74, h * 0.52, 10, w * 0.74, h * 0.52, 260);
+  sun.addColorStop(0, "rgba(255,236,190,1)");
+  sun.addColorStop(0.15, "rgba(255,200,130,0.8)");
+  sun.addColorStop(1, "rgba(255,150,90,0)");
+  g.fillStyle = sun;
+  g.fillRect(0, 0, w, h);
+  // Far mountains.
+  g.fillStyle = "#4a2150";
+  g.beginPath();
+  g.moveTo(0, h);
+  for (let x = 0; x <= w; x += 20) g.lineTo(x, h * 0.5 - Math.abs(Math.sin(x * 0.006 + 1)) * 90 - Math.sin(x * 0.021) * 14);
+  g.lineTo(w, h);
+  g.fill();
+  // Ground profile with a crater under the right tank.
+  const ground = (x: number) => {
+    let y = h * 0.66 + Math.sin(x * 0.006) * 46 + Math.sin(x * 0.017 + 2) * 16;
+    const d = (x - w * 0.72) / 70;
+    if (Math.abs(d) < 1) y += Math.sqrt(1 - d * d) * 60;
+    return y;
+  };
+  g.save();
+  g.beginPath();
+  g.moveTo(0, h);
+  for (let x = 0; x <= w; x += 4) g.lineTo(x, ground(x));
+  g.lineTo(w, h);
+  g.closePath();
+  g.clip();
+  const bands = ["#5d8f3a", "#6b5a3a", "#5a4a30", "#73603d", "#4a3c28", "#5d4c33"];
+  for (let i = 0; i < 14; i += 1) {
+    g.fillStyle = bands[i % bands.length];
+    g.beginPath();
+    g.moveTo(0, h);
+    for (let x = 0; x <= w; x += 8) g.lineTo(x, h * 0.66 + Math.sin(x * 0.006) * 46 + Math.sin(x * 0.017 + 2) * 16 + (i === 0 ? -20 : 10 + i * 22));
+    g.lineTo(w, h);
+    g.fill();
+  }
+  const scorch = g.createRadialGradient(w * 0.72, ground(w * 0.72) - 30, 10, w * 0.72, ground(w * 0.72) - 30, 110);
+  scorch.addColorStop(0, "rgba(10,6,4,0.7)");
+  scorch.addColorStop(1, "rgba(10,6,4,0)");
+  g.fillStyle = scorch;
+  g.fillRect(0, 0, w, h);
+  g.restore();
+  g.strokeStyle = "#c3ec86";
+  g.lineWidth = 3;
+  g.beginPath();
+  for (let x = 0; x <= w; x += 4) g.lineTo(x, ground(x));
+  g.stroke();
+  const tank = (x: number, color: string, aim: number, tilt: number) => {
+    const y = ground(x);
+    g.save();
+    g.translate(x, y);
+    g.rotate(tilt);
+    g.scale(2.4, 2.4);
+    g.fillStyle = "#1b1e26";
+    g.fillRect(-22, -10, 44, 10);
+    g.fillStyle = "#5b6475";
+    for (let i = 0; i < 6; i += 1) { g.beginPath(); g.arc(-17 + i * 6.8, -4.5, 3, 0, Math.PI * 2); g.fill(); }
+    g.save();
+    g.translate(0, -18);
+    g.rotate(-tilt - aim);
+    g.fillStyle = "#c9d1dc";
+    g.fillRect(4, -2.3, 24, 4.6);
+    g.restore();
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(-21, -9); g.lineTo(21, -9); g.lineTo(16, -18); g.lineTo(-14, -18);
+    g.fill();
+    g.beginPath();
+    g.arc(0, -18, 9, Math.PI, 0);
+    g.fill();
+    g.restore();
+  };
+  tank(w * 0.2, "#ff6b5a", 0.85, -0.12);
+  tank(w * 0.72, "#4dabf7", Math.PI - 0.7, 0.2);
+  // Shell arc and the impact glow.
+  g.strokeStyle = "rgba(255,120,90,0.85)";
+  g.lineWidth = 5;
+  g.setLineDash([2, 14]);
+  g.lineCap = "round";
+  g.beginPath();
+  g.moveTo(w * 0.24, ground(w * 0.2) - 70);
+  g.quadraticCurveTo(w * 0.46, h * -0.05, w * 0.66, ground(w * 0.66) - 50);
+  g.stroke();
+  g.setLineDash([]);
+  const boom = g.createRadialGradient(w * 0.66, ground(w * 0.66) - 50, 4, w * 0.66, ground(w * 0.66) - 50, 120);
+  boom.addColorStop(0, "rgba(255,248,220,1)");
+  boom.addColorStop(0.3, "rgba(255,170,70,0.8)");
+  boom.addColorStop(1, "rgba(240,84,30,0)");
+  g.fillStyle = boom;
+  g.fillRect(0, 0, w, h);
+  // Title block.
+  const shade = g.createLinearGradient(0, h * 0.62, 0, h);
+  shade.addColorStop(0, "rgba(10,6,14,0)");
+  shade.addColorStop(1, "rgba(10,6,14,0.88)");
+  g.fillStyle = shade;
+  g.fillRect(0, h * 0.62, w, h * 0.38);
+  g.fillStyle = "#ff7a45";
+  g.fillRect(48, h * 0.8, 40, 5);
+  g.fillStyle = "#ffc078";
+  g.font = `700 ${h * 0.04}px ${FONT}`;
+  g.fillText("ARTILLERY · DESTRUCTIBLE GROUND · 15 WEAPONS", 102, h * 0.816);
+  g.fillStyle = "#fff4e6";
+  g.font = `800 ${h * 0.13}px ${FONT}`;
+  g.fillText("Volley Tanks", 44, h * 0.95);
+}
+
 function generic(g: CanvasRenderingContext2D, w: number, h: number, project: Project) {
   const background = g.createLinearGradient(0, 0, w, h);
   background.addColorStop(0, "#06102c");
@@ -436,6 +557,7 @@ export function posterTexture(project: Project): CanvasTexture {
   else if (project.id === "total-football") totalFootball(g, canvas.width, canvas.height);
   else if (project.id === "casino-game") cardNight(g, canvas.width, canvas.height);
   else if (project.id === "silent-orbit") silentOrbit(g, canvas.width, canvas.height);
+  else if (project.id === "volley-tanks") volleyTanks(g, canvas.width, canvas.height);
   else generic(g, canvas.width, canvas.height, project);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;

@@ -28,6 +28,7 @@ const STILLS = new Set([
   "project-total-football",
   "project-casino-game",
   "project-silent-orbit",
+  "project-volley-tanks",
   "contact",
 ]);
 
