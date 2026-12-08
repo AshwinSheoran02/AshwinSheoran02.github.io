@@ -145,7 +145,7 @@ tests, builds `dist/` and deploys it with GitHub Actions after a push to
 this project changes them.
 
 The games at `/harry-potter/`, `/pool-game/`, `/ridgeline-game/`,
-`/total-football/`, `/casino-game/`, `/predator-uav-drone-game/` and `/tank-2d-game/` are separate
+`/total-football/`, `/casino-game/`, `/predator-uav-drone-game/`, `/tank-2d-game/` and `/tennis-game/` are separate
 GitHub Pages project sites. This site deliberately ships no `404.html`, no redirects and no
 client-side routing, so those paths are never intercepted (a browser test
 checks the build output for this).

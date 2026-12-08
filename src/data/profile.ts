@@ -589,6 +589,23 @@ export const projects = [
     ],
     exhibit: "screen",
   },
+  {
+    id: "deuce-court",
+    kind: "game",
+    title: "Deuce Court",
+    navLabel: "Deuce Court",
+    medium: "Browser tennis game · phone and PC",
+    url: "https://ashwin.top/tennis-game/",
+    summary:
+      "A one-thumb tennis game under stadium lights. Time every shot to a closing lime ring and play a full set against the CPU.",
+    details: [
+      "Tap for a topspin rally ball, hold for a drive, swipe for lobs and drop shots, and aim by where you let go.",
+      "Players are animated skeletons with real forehands, two-handed backhands, serves and footwork.",
+      "Three CPU opponents, fast or full sets, with deuce, advantage and tiebreaks.",
+      "Ball spin and trails, a crowd that reacts, line calls, net cords and slow motion on winners.",
+    ],
+    exhibit: "screen",
+  },
 ] as const satisfies readonly Project[];
 
 export const projectsSection = {

@@ -534,6 +534,112 @@ function volleyTanks(g: CanvasRenderingContext2D, w: number, h: number) {
   g.fillText("Volley Tanks", 44, h * 0.95);
 }
 
+/** Deuce Court: a night hard court seen from behind the baseline, a lime ball inside its timing ring. */
+function deuceCourt(g: CanvasRenderingContext2D, w: number, h: number) {
+  const rand = seeded(91);
+  const sky = g.createLinearGradient(0, 0, 0, h * 0.45);
+  sky.addColorStop(0, "#050822");
+  sky.addColorStop(1, "#121b55");
+  g.fillStyle = sky;
+  g.fillRect(0, 0, w, h);
+  // Crowd in the stands: rows of pixel people.
+  const shirts = ["#e8384f", "#ffffff", "#2f6bff", "#ffd23f", "#c8f031", "#ff8c42", "#8b4dff", "#1fc7a6"];
+  for (let row = 0; row < 7; row += 1) {
+    const y = h * 0.05 + row * h * 0.045;
+    g.fillStyle = row % 2 ? "#18235f" : "#141e56";
+    g.fillRect(0, y + h * 0.03, w, h * 0.016);
+    for (let x = 6; x < w; x += 22) {
+      if (rand() < 0.1) continue;
+      g.fillStyle = shirts[Math.floor(rand() * shirts.length)];
+      g.fillRect(x, y + 12, 13, 15);
+      g.fillStyle = ["#f1c9a5", "#d49a6a", "#a5693f", "#6e4226"][Math.floor(rand() * 4)];
+      g.fillRect(x + 2, y + 3, 9, 9);
+    }
+  }
+  // Floodlight glow.
+  for (const fx of [0.12, 0.88]) {
+    const glow = g.createRadialGradient(w * fx, 0, 4, w * fx, 0, 360);
+    glow.addColorStop(0, "rgba(225,236,255,0.6)");
+    glow.addColorStop(1, "rgba(150,180,255,0)");
+    g.fillStyle = glow;
+    g.fillRect(0, 0, w, h);
+  }
+  // Ad board.
+  const top = h * 0.37;
+  g.fillStyle = "#0c1445";
+  g.fillRect(0, top, w, h * 0.06);
+  g.fillStyle = "#c8f031";
+  g.fillRect(0, top, w, 4);
+  // Court in perspective.
+  g.fillStyle = "#1ea38c";
+  g.fillRect(0, top + h * 0.06, w, h);
+  const vx = w / 2;
+  const far = top + h * 0.12;
+  const court = (y: number, half: number) => [vx - half, y, vx + half] as const;
+  const [fl, fy, fr] = court(far, w * 0.13);
+  const [nl, ny, nr] = court(h * 1.25, w * 0.62);
+  g.fillStyle = "#4652d4";
+  g.beginPath();
+  g.moveTo(fl, fy); g.lineTo(fr, fy); g.lineTo(nr, ny); g.lineTo(nl, ny);
+  g.fill();
+  g.strokeStyle = "#f4f7ff";
+  g.lineWidth = 4;
+  g.beginPath();
+  g.moveTo(fl, fy); g.lineTo(fr, fy); g.lineTo(nr, ny); g.lineTo(nl, ny); g.closePath();
+  const at = (t: number) => [lerpN(fl, nl, t), lerpN(fy, ny, t), lerpN(fr, nr, t)] as const;
+  // Singles sidelines, service lines and the centre service line.
+  const [a0, y0, b0] = at(0);
+  const [a1, y1, b1] = at(1);
+  const inset = 0.125;
+  g.moveTo(a0 + (b0 - a0) * inset, y0); g.lineTo(a1 + (b1 - a1) * inset, y1);
+  g.moveTo(b0 - (b0 - a0) * inset, y0); g.lineTo(b1 - (b1 - a1) * inset, y1);
+  for (const t of [0.17, 0.5]) { const [a, y, b] = at(t); g.moveTo(a + (b - a) * inset, y); g.lineTo(b - (b - a) * inset, y); }
+  g.moveTo(vx, at(0.17)[1]); g.lineTo(vx, at(0.5)[1]);
+  g.stroke();
+  // Net.
+  const [na, nyy, nb] = at(0.32);
+  g.fillStyle = "rgba(8,12,40,0.6)";
+  g.fillRect(na - 24, nyy - 30, nb - na + 48, 30);
+  g.fillStyle = "#ffffff";
+  g.fillRect(na - 24, nyy - 32, nb - na + 48, 5);
+  g.fillStyle = "#2a3570";
+  g.fillRect(na - 30, nyy - 36, 7, 36);
+  g.fillRect(nb + 23, nyy - 36, 7, 36);
+  // Ball with its timing ring.
+  const bx = w * 0.62, by = h * 0.6;
+  g.strokeStyle = "rgba(214,255,70,0.5)";
+  g.lineWidth = 10;
+  g.beginPath(); g.moveTo(w * 0.42, h * 0.3); g.quadraticCurveTo(w * 0.55, h * 0.36, bx - 14, by - 8); g.stroke();
+  g.strokeStyle = "#c8f031";
+  g.lineWidth = 7;
+  g.beginPath(); g.arc(bx, by, 54, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = "#0b1030";
+  g.beginPath(); g.arc(bx, by, 21, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#dcf53a";
+  g.beginPath(); g.arc(bx, by, 18, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#ffffff";
+  g.lineWidth = 3;
+  g.beginPath(); g.arc(bx - 19, by, 13, -0.9, 0.9); g.stroke();
+  // Title block.
+  const shade = g.createLinearGradient(0, h * 0.62, 0, h);
+  shade.addColorStop(0, "rgba(5,8,34,0)");
+  shade.addColorStop(1, "rgba(5,8,34,0.9)");
+  g.fillStyle = shade;
+  g.fillRect(0, h * 0.62, w, h * 0.38);
+  g.fillStyle = "#c8f031";
+  g.fillRect(48, h * 0.8, 40, 5);
+  g.fillStyle = "#d8f57a";
+  g.font = `700 ${h * 0.04}px ${FONT}`;
+  g.fillText("TAP TO RALLY · HOLD TO DRIVE · VS CPU", 102, h * 0.816);
+  g.fillStyle = "#ffffff";
+  g.font = `800 ${h * 0.13}px ${FONT}`;
+  g.fillText("Deuce Court", 44, h * 0.95);
+}
+
+function lerpN(a: number, b: number, t: number) {
+  return a + (b - a) * t;
+}
+
 function generic(g: CanvasRenderingContext2D, w: number, h: number, project: Project) {
   const background = g.createLinearGradient(0, 0, w, h);
   background.addColorStop(0, "#06102c");
@@ -558,6 +664,7 @@ export function posterTexture(project: Project): CanvasTexture {
   else if (project.id === "casino-game") cardNight(g, canvas.width, canvas.height);
   else if (project.id === "silent-orbit") silentOrbit(g, canvas.width, canvas.height);
   else if (project.id === "volley-tanks") volleyTanks(g, canvas.width, canvas.height);
+  else if (project.id === "deuce-court") deuceCourt(g, canvas.width, canvas.height);
   else generic(g, canvas.width, canvas.height, project);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
