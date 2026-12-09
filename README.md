@@ -124,9 +124,13 @@ Append an entry to `projects` in `src/data/profile.ts`:
 
 The navigation menu, the projects section, the camera path, the stages on the
 outfield and the giant screen all pick it up. An "Apps" group appears in the
-menu once the first app exists. The two current games have bespoke exhibits
-(`src/three/exhibits/`): the pool table runs a small break-shot simulation and
-the wizarding board is rebuilt from the game's own board graph.
+menu once the first app exists. Every game has a 3D exhibit
+(`src/three/exhibits/`): the pool table runs a small break-shot simulation, the
+wizarding board is rebuilt from the game's own board graph, and the others are
+animated table-top dioramas in `Dioramas.tsx` (`exhibit: "diorama"`, picked by
+project id): a Himalayan hill town, a poker table that turns the river card, a
+drone circling a marked house, tanks trading shells across hills, a tennis
+rally and a Barça v Madrid passing move.
 
 ## Regenerate the fallback stills
 

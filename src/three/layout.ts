@@ -1,5 +1,5 @@
 import { fieldPositions } from "../data/field";
-import { interests, journey, projects, type InterestId } from "../data/profile";
+import { interests, journey, projects, type InterestId, type Project } from "../data/profile";
 import { stationOrder } from "../data/stations";
 
 /*
@@ -176,7 +176,7 @@ function journeyFrame(index: number): Keyframe {
 }
 
 function projectFrame(index: number): Keyframe {
-  const project = projects[index];
+  const project: Project | undefined = projects[index];
   const p = projectPosition(index);
   if (project?.exhibit === "wizarding-board") {
     return {
@@ -198,6 +198,21 @@ function projectFrame(index: number): Keyframe {
       dist: 4.4,
       fov: 34,
       fit: 3.4,
+      shift: [0.2, 0.03],
+      shiftPortrait: [0, 0.27],
+    };
+  }
+  if (project?.exhibit === "diorama") {
+    // The drone circles high above its town, so that table is framed from further back.
+    const high = project.id === "silent-orbit";
+    const tall = project.id === "ridgeline";
+    return {
+      target: [p.x, high ? 1.55 : tall ? 1.15 : 0.9, p.z],
+      yaw: 158,
+      pitch: high ? -20 : tall ? -28 : -38,
+      dist: high ? 5.4 : tall ? 5.1 : 4.0,
+      fov: 34,
+      fit: high ? 4.3 : tall ? 3.6 : 3.2,
       shift: [0.2, 0.03],
       shiftPortrait: [0, 0.27],
     };

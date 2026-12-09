@@ -112,111 +112,6 @@ function ridgeline(g: CanvasRenderingContext2D, w: number, h: number) {
   g.fillText("A hill town stacked above the river ghats", 50, h * 0.96);
 }
 
-function totalFootball(g: CanvasRenderingContext2D, w: number, h: number) {
-  const rand = seeded(19);
-  // Evening sky over the far stand.
-  const sky = g.createLinearGradient(0, 0, 0, h * 0.42);
-  sky.addColorStop(0, "#2f4f8f");
-  sky.addColorStop(0.6, "#d98b52");
-  sky.addColorStop(1, "#f3c07a");
-  g.fillStyle = sky;
-  g.fillRect(0, 0, w, h);
-  // Stand and crowd.
-  g.fillStyle = "#1d2433";
-  g.fillRect(0, h * 0.2, w, h * 0.24);
-  const crowd = ["#c8102e", "#1f3c8f", "#f2f2f2", "#ffd200", "#7a1f3d", "#e7e2d6"];
-  for (let y = h * 0.23; y < h * 0.42; y += 9) {
-    for (let x = 0; x < w; x += 7) {
-      g.fillStyle = crowd[Math.floor(rand() * crowd.length)];
-      g.globalAlpha = 0.55 + rand() * 0.4;
-      g.fillRect(x + rand() * 2, y, 4, 6);
-    }
-  }
-  g.globalAlpha = 1;
-  // Roof and floodlights.
-  g.fillStyle = "#11151f";
-  g.fillRect(0, h * 0.17, w, h * 0.035);
-  for (const x of [w * 0.12, w * 0.38, w * 0.62, w * 0.88]) {
-    const glow = g.createRadialGradient(x, h * 0.16, 2, x, h * 0.16, 60);
-    glow.addColorStop(0, "rgba(255,250,230,0.95)");
-    glow.addColorStop(1, "rgba(255,250,230,0)");
-    g.fillStyle = glow;
-    g.fillRect(x - 60, h * 0.16 - 60, 120, 120);
-  }
-  // LED boards.
-  g.fillStyle = "#0b0f1a";
-  g.fillRect(0, h * 0.44, w, h * 0.035);
-  g.fillStyle = "#ffd400";
-  g.font = `800 ${h * 0.026}px ${FONT}`;
-  for (let x = 20; x < w; x += 300) g.fillText("TOTAL FOOTBALL   GOLDEN HOUR", x, h * 0.468);
-  // Pitch in perspective with mown stripes; the left half in shade, the right in sun.
-  const top = h * 0.475;
-  for (let i = 0; i < 12; i += 1) {
-    const y0 = top + (h - top) * (i / 12) ** 1.6;
-    const y1 = top + (h - top) * ((i + 1) / 12) ** 1.6;
-    g.fillStyle = i % 2 ? "#3f8a2e" : "#4c9a35";
-    g.fillRect(0, y0, w, y1 - y0 + 1);
-  }
-  const shade = g.createLinearGradient(0, 0, w, 0);
-  shade.addColorStop(0, "rgba(10,30,20,0.42)");
-  shade.addColorStop(0.45, "rgba(10,30,20,0.3)");
-  shade.addColorStop(0.55, "rgba(255,200,110,0.06)");
-  shade.addColorStop(1, "rgba(255,190,100,0.14)");
-  g.fillStyle = shade;
-  g.fillRect(0, top, w, h - top);
-  // Lines: halfway line and centre circle.
-  g.strokeStyle = "rgba(255,255,255,0.85)";
-  g.lineWidth = 3;
-  g.beginPath();
-  g.moveTo(w * 0.5, top);
-  g.lineTo(w * 0.5, h);
-  g.stroke();
-  g.beginPath();
-  g.ellipse(w * 0.5, h * 0.72, w * 0.16, h * 0.1, 0, 0, Math.PI * 2);
-  g.stroke();
-  // Players: red-blue stripes against white.
-  const player = (x: number, y: number, s: number, kit: "bar" | "rma") => {
-    g.fillStyle = "rgba(0,0,0,0.28)";
-    g.beginPath();
-    g.ellipse(x + s * 0.5, y, s * 0.9, s * 0.22, 0, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = kit === "bar" ? "#1c2f8c" : "#f2f2f2";
-    g.fillRect(x - s * 0.32, y - s * 1.6, s * 0.64, s * 1.0);
-    if (kit === "bar") {
-      g.fillStyle = "#b5122e";
-      g.fillRect(x - s * 0.1, y - s * 1.6, s * 0.2, s * 1.0);
-    }
-    g.fillStyle = kit === "bar" ? "#1c2f8c" : "#f2f2f2";
-    g.fillRect(x - s * 0.3, y - s * 0.62, s * 0.6, s * 0.3);
-    g.fillStyle = "#c58b63";
-    g.fillRect(x - s * 0.25, y - s * 0.32, s * 0.18, s * 0.32);
-    g.fillRect(x + s * 0.07, y - s * 0.32, s * 0.18, s * 0.32);
-    g.beginPath();
-    g.arc(x, y - s * 1.82, s * 0.22, 0, Math.PI * 2);
-    g.fill();
-  };
-  player(w * 0.43, h * 0.74, 38, "rma");
-  player(w * 0.56, h * 0.8, 44, "bar");
-  player(w * 0.3, h * 0.66, 30, "bar");
-  player(w * 0.72, h * 0.63, 28, "rma");
-  g.fillStyle = "#ffffff";
-  g.beginPath();
-  g.arc(w * 0.5, h * 0.79, 7, 0, Math.PI * 2);
-  g.fill();
-  // Title block.
-  const fade = g.createLinearGradient(0, h * 0.78, 0, h);
-  fade.addColorStop(0, "rgba(8,12,20,0)");
-  fade.addColorStop(1, "rgba(8,12,20,0.85)");
-  g.fillStyle = fade;
-  g.fillRect(0, h * 0.78, w, h * 0.22);
-  g.fillStyle = "#ffd400";
-  g.font = `italic 900 ${h * 0.12}px ${FONT}`;
-  g.fillText("TOTAL FOOTBALL", 44, h * 0.94);
-  g.fillStyle = "#f6f0e2";
-  g.font = `700 ${h * 0.036}px ${FONT}`;
-  g.fillText("BARCELONA  VS  REAL MADRID · KICK-OFF AT GOLDEN HOUR", w * 0.52, h * 0.935, w * 0.45);
-}
-
 function cardNight(g: CanvasRenderingContext2D, w: number, h: number) {
   const rand = seeded(41);
   // Green felt under a warm lamp.
@@ -770,7 +665,6 @@ export function posterTexture(project: Project): CanvasTexture {
   canvas.height = 720;
   const g = canvas.getContext("2d")!;
   if (project.id === "ridgeline") ridgeline(g, canvas.width, canvas.height);
-  else if (project.id === "total-football") totalFootball(g, canvas.width, canvas.height);
   else if (project.id === "casino-game") cardNight(g, canvas.width, canvas.height);
   else if (project.id === "silent-orbit") silentOrbit(g, canvas.width, canvas.height);
   else if (project.id === "volley-tanks") volleyTanks(g, canvas.width, canvas.height);

@@ -78,7 +78,7 @@ export interface Fact {
 export type ProjectKind = "game" | "app";
 
 /** Built-in 3D exhibits. Projects without one get the generic display case. */
-export type ExhibitStyle = "wizarding-board" | "pool-table" | "screen" | "display-case";
+export type ExhibitStyle = "wizarding-board" | "pool-table" | "diorama" | "screen" | "display-case";
 
 export interface Project {
   readonly id: string;
@@ -519,24 +519,7 @@ export const projects = [
       "Bots that use cover, flank, throw grenades and call out on the radio.",
       "Keyboard and mouse, touch controls or a gamepad.",
     ],
-    exhibit: "screen",
-  },
-  {
-    id: "total-football",
-    kind: "game",
-    title: "Total Football",
-    navLabel: "Total Football",
-    medium: "Browser football game · built with three.js",
-    url: "https://ashwin.top/total-football/",
-    summary:
-      "Eleven-a-side football in the browser, played under a golden-hour sun. The demo match is Barcelona against Real Madrid with the 2026-27 squads.",
-    details: [
-      "Ball physics with drag, swerve, bounces, posts and a net that holds the ball.",
-      "Team AI that finds space, makes runs, presses and covers, on three difficulty levels.",
-      "Fouls, offsides, corners, free kicks, penalties, halves and goal replays.",
-      "EA FC style controls on keyboard or an Xbox controller, plus a phone layout.",
-    ],
-    exhibit: "screen",
+    exhibit: "diorama",
   },
   {
     id: "casino-game",
@@ -553,7 +536,7 @@ export const projects = [
       "A rules section with hand rankings, betting, pot odds and a blackjack strategy chart.",
       "Works on phone and desktop.",
     ],
-    exhibit: "screen",
+    exhibit: "diorama",
   },
   {
     id: "silent-orbit",
@@ -570,7 +553,7 @@ export const projects = [
       "Cannon, missiles that follow the crosshair and guided bombs, against a convoy, tanks, AA guns and a helicopter that fire back.",
       "White-hot thermal or colour camera, three zoom levels, and keyboard, trackpad, mouse or touch controls.",
     ],
-    exhibit: "screen",
+    exhibit: "diorama",
   },
   {
     id: "volley-tanks",
@@ -587,7 +570,7 @@ export const projects = [
       "A 12-level campaign with perks you keep, quick matches against four CPU levels, or 2 players on one device.",
       "Point and click to fire on PC, drag and let go on a phone.",
     ],
-    exhibit: "screen",
+    exhibit: "diorama",
   },
   {
     id: "deuce-court",
@@ -604,7 +587,7 @@ export const projects = [
       "Three CPU opponents, fast or full sets, with deuce, advantage and tiebreaks.",
       "Ball spin and trails, a crowd that reacts, line calls, net cords and slow motion on winners.",
     ],
-    exhibit: "screen",
+    exhibit: "diorama",
   },
   {
     id: "matchnight",
@@ -621,7 +604,7 @@ export const projects = [
       "Team AI that holds its shape, makes runs into the box, presses and covers.",
       "Keyboard, Xbox controller or a phone layout, plus corners, free kicks with a wall, penalties, offside and goal replays.",
     ],
-    exhibit: "screen",
+    exhibit: "diorama",
   },
 ] as const satisfies readonly Project[];
 

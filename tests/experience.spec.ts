@@ -14,7 +14,6 @@ const GAMES = {
   "Harry Potter Board Game": "https://ashwin.top/harry-potter/",
   "3D Pool Game": "https://ashwin.top/pool-game/",
   "Ridgeline FPS": "https://ashwin.top/ridgeline-game/",
-  "Total Football": "https://ashwin.top/total-football/",
   "Poker & Blackjack Trainer": "https://ashwin.top/casino-game/",
   "Silent Orbit Drone Game": "https://ashwin.top/predator-uav-drone-game/",
   "Volley Tanks": "https://ashwin.top/tank-2d-game/",

@@ -25,7 +25,6 @@ const STILLS = new Set([
   "project-harry-potter",
   "project-pool-game",
   "project-ridgeline",
-  "project-total-football",
   "project-casino-game",
   "project-silent-orbit",
   "project-volley-tanks",

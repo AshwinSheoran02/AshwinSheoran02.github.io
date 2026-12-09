@@ -4,6 +4,7 @@ import { Color, MeshBasicMaterial, RingGeometry } from "three";
 import { projects, type Project } from "../../data/profile";
 import { ui } from "../../lib/store";
 import { Label, Near } from "../common";
+import { Diorama } from "../exhibits/Dioramas";
 import { PoolTable } from "../exhibits/PoolTable";
 import { WizardingBoard } from "../exhibits/WizardingBoard";
 import { projectPosition } from "../layout";
@@ -76,7 +77,7 @@ export function Exhibits() {
   );
   return (
     <>
-      {projects.map((project, index) => {
+      {projects.map((project: Project, index) => {
         const p = projectPosition(index);
         return (
           <Near key={project.id} x={p.x} z={p.z} reach={34}>
@@ -116,6 +117,8 @@ export function Exhibits() {
                   </>
                 ) : project.exhibit === "wizarding-board" ? (
                   <WizardingBoard x={p.x} z={p.z} />
+                ) : project.exhibit === "diorama" ? (
+                  <Diorama id={project.id} />
                 ) : project.exhibit === "screen" ? (
                   <PosterScreen project={project} />
                 ) : (
