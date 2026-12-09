@@ -606,6 +606,23 @@ export const projects = [
     ],
     exhibit: "screen",
   },
+  {
+    id: "matchnight",
+    kind: "game",
+    title: "Matchnight",
+    navLabel: "Matchnight",
+    medium: "Browser football game · phone and PC",
+    url: "https://ashwin.top/football-game/",
+    summary:
+      "Eleven-a-side football under the lights: FC Barcelona against Real Madrid with this season's squads, EA FC style controls and a CPU on four difficulty levels.",
+    details: [
+      "Touch-based dribbling that never loses the ball on a turn or a stop; only a tackle, a shoulder or a heavy touch can take it.",
+      "Power-bar passes, through balls, crosses, finesse shots, chips and timed finishing.",
+      "Team AI that holds its shape, makes runs into the box, presses and covers.",
+      "Keyboard, Xbox controller or a phone layout, plus corners, free kicks with a wall, penalties, offside and goal replays.",
+    ],
+    exhibit: "screen",
+  },
 ] as const satisfies readonly Project[];
 
 export const projectsSection = {

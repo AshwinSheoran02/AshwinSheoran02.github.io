@@ -636,6 +636,116 @@ function deuceCourt(g: CanvasRenderingContext2D, w: number, h: number) {
   g.fillText("Deuce Court", 44, h * 0.95);
 }
 
+/** Matchnight: a floodlit pitch from the high broadcast camera, blaugrana against white, a lofted ball with its landing ring. */
+function matchnight(g: CanvasRenderingContext2D, w: number, h: number) {
+  const rand = seeded(37);
+  const sky = g.createLinearGradient(0, 0, 0, h * 0.3);
+  sky.addColorStop(0, "#050822");
+  sky.addColorStop(1, "#111a52");
+  g.fillStyle = sky;
+  g.fillRect(0, 0, w, h);
+  // Far stand: rows of pixel fans in both clubs' colours.
+  const shirts = ["#174d9c", "#a3123a", "#f4f4f0", "#f4f4f0", "#c8f031", "#ffd23f"];
+  for (let row = 0; row < 5; row += 1) {
+    const y = h * 0.02 + row * h * 0.045;
+    g.fillStyle = row % 2 ? "#18235f" : "#141e56";
+    g.fillRect(0, y + h * 0.03, w, h * 0.016);
+    for (let x = 4; x < w; x += 18) {
+      if (rand() < 0.12) continue;
+      g.fillStyle = shirts[Math.floor(rand() * shirts.length)];
+      g.fillRect(x, y + 11, 11, 13);
+      g.fillStyle = ["#f1c9a5", "#d49a6a", "#a5693f", "#6e4226"][Math.floor(rand() * 4)];
+      g.fillRect(x + 2, y + 3, 7, 7);
+    }
+  }
+  for (const fx of [0.1, 0.9]) {
+    const glow = g.createRadialGradient(w * fx, 0, 4, w * fx, 0, 380);
+    glow.addColorStop(0, "rgba(225,236,255,0.55)");
+    glow.addColorStop(1, "rgba(150,180,255,0)");
+    g.fillStyle = glow;
+    g.fillRect(0, 0, w, h);
+  }
+  // LED board.
+  const top = h * 0.25;
+  g.fillStyle = "#0c1445";
+  g.fillRect(0, top, w, h * 0.045);
+  g.fillStyle = "#c8f031";
+  g.fillRect(0, top + h * 0.041, w, 4);
+  g.font = `800 ${h * 0.026}px ${FONT}`;
+  for (let x = 24; x < w; x += 330) g.fillText("MATCHNIGHT   BARÇA V MADRID", x, top + h * 0.03);
+  // Pitch with mown stripes, seen from high in the main stand.
+  const p0 = top + h * 0.05;
+  for (let i = 0; i < 14; i += 1) {
+    g.fillStyle = i % 2 ? "#2f9a4a" : "#2a9044";
+    g.fillRect((w / 14) * i, p0, w / 14 + 1, h - p0);
+  }
+  g.strokeStyle = "rgba(244,248,255,0.9)";
+  g.lineWidth = 4;
+  g.beginPath();
+  g.moveTo(0, p0 + 10); g.lineTo(w, p0 + 10);
+  g.moveTo(w * 0.5, p0 + 10); g.lineTo(w * 0.47, h);
+  g.stroke();
+  g.beginPath();
+  g.ellipse(w * 0.485, h * 0.62, w * 0.13, h * 0.12, 0, 0, Math.PI * 2);
+  g.stroke();
+  // Penalty box on the right.
+  g.beginPath();
+  g.moveTo(w, p0 + h * 0.1); g.lineTo(w * 0.83, p0 + h * 0.1); g.lineTo(w * 0.8, h * 0.92); g.lineTo(w, h * 0.92);
+  g.stroke();
+  // Players: little outlined figures, blaugrana stripes against all white.
+  const player = (x: number, y: number, home: boolean) => {
+    g.fillStyle = "rgba(4,30,14,0.3)";
+    g.beginPath(); g.ellipse(x + 6, y + 30, 14, 5, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "#0b1030";
+    g.lineWidth = 3;
+    g.fillStyle = home ? "#174d9c" : "#f4f4f0";
+    g.fillRect(x - 8, y - 8, 16, 18); g.strokeRect(x - 8, y - 8, 16, 18);
+    if (home) { g.fillStyle = "#a3123a"; g.fillRect(x - 3, y - 7, 5, 16); }
+    g.fillStyle = home ? "#174d9c" : "#f4f4f0";
+    g.fillRect(x - 7, y + 10, 6, 18); g.fillRect(x + 2, y + 10, 6, 18);
+    g.strokeRect(x - 7, y + 10, 6, 18); g.strokeRect(x + 2, y + 10, 6, 18);
+    g.fillStyle = "#e0ac7e";
+    g.beginPath(); g.arc(x, y - 15, 7, 0, Math.PI * 2); g.fill(); g.stroke();
+  };
+  const spots: [number, number, boolean][] = [
+    [0.2, 0.45, true], [0.33, 0.7, true], [0.42, 0.42, false], [0.55, 0.5, true], [0.6, 0.75, false],
+    [0.68, 0.4, false], [0.74, 0.58, true], [0.86, 0.5, false], [0.9, 0.68, true], [0.28, 0.56, false],
+  ];
+  for (const [sx, sy, home] of spots) player(w * sx, h * sy, home);
+  // A lofted ball toward the box with its ground ring and landing marker.
+  const bx = w * 0.7, by = h * 0.33;
+  g.strokeStyle = "rgba(255,255,255,0.4)";
+  g.lineWidth = 6;
+  g.beginPath(); g.moveTo(w * 0.56, h * 0.47); g.quadraticCurveTo(w * 0.63, h * 0.28, bx - 8, by + 2); g.stroke();
+  g.strokeStyle = "#c8f031";
+  g.lineWidth = 4;
+  g.beginPath(); g.ellipse(bx, h * 0.5, 24, 9, 0, 0, Math.PI * 2); g.stroke();
+  g.setLineDash([6, 7]);
+  g.beginPath(); g.moveTo(bx, h * 0.5); g.lineTo(bx, by + 10); g.stroke();
+  g.setLineDash([]);
+  g.strokeStyle = "#ffffff";
+  g.beginPath(); g.ellipse(w * 0.82, h * 0.6, 30, 12, 0, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.moveTo(w * 0.82 - 14, h * 0.6 - 6); g.lineTo(w * 0.82 + 14, h * 0.6 + 6); g.moveTo(w * 0.82 + 14, h * 0.6 - 6); g.lineTo(w * 0.82 - 14, h * 0.6 + 6); g.stroke();
+  g.fillStyle = "#0b1030";
+  g.beginPath(); g.arc(bx, by, 12, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#ffffff";
+  g.beginPath(); g.arc(bx, by, 9.5, 0, Math.PI * 2); g.fill();
+  // Title block.
+  const shade = g.createLinearGradient(0, h * 0.62, 0, h);
+  shade.addColorStop(0, "rgba(5,8,34,0)");
+  shade.addColorStop(1, "rgba(5,8,34,0.9)");
+  g.fillStyle = shade;
+  g.fillRect(0, h * 0.62, w, h * 0.38);
+  g.fillStyle = "#c8f031";
+  g.fillRect(48, h * 0.8, 40, 5);
+  g.fillStyle = "#d8f57a";
+  g.font = `700 ${h * 0.04}px ${FONT}`;
+  g.fillText("BARÇA V MADRID · 11 V 11 · VS CPU", 102, h * 0.816);
+  g.fillStyle = "#ffffff";
+  g.font = `800 ${h * 0.13}px ${FONT}`;
+  g.fillText("Matchnight", 44, h * 0.95);
+}
+
 function lerpN(a: number, b: number, t: number) {
   return a + (b - a) * t;
 }
@@ -665,6 +775,7 @@ export function posterTexture(project: Project): CanvasTexture {
   else if (project.id === "silent-orbit") silentOrbit(g, canvas.width, canvas.height);
   else if (project.id === "volley-tanks") volleyTanks(g, canvas.width, canvas.height);
   else if (project.id === "deuce-court") deuceCourt(g, canvas.width, canvas.height);
+  else if (project.id === "matchnight") matchnight(g, canvas.width, canvas.height);
   else generic(g, canvas.width, canvas.height, project);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;

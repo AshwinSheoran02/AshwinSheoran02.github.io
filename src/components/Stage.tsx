@@ -30,6 +30,7 @@ const STILLS = new Set([
   "project-silent-orbit",
   "project-volley-tanks",
   "project-deuce-court",
+  "project-matchnight",
   "contact",
 ]);
 

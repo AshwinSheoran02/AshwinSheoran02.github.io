@@ -102,6 +102,10 @@ describe("ashwin.top", () => {
       "href",
       "https://ashwin.top/tennis-game/",
     );
+    expect(screen.getByRole("link", { name: /PLAY GAME.*Matchnight/ })).toHaveAttribute(
+      "href",
+      "https://ashwin.top/football-game/",
+    );
   });
 
   it("keeps the CV and LinkedIn links", () => {
