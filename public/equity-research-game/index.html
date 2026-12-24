@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Ujjalgarh file</title>
+<meta name="description" content="Play a new analyst at a private equity fund with until Friday to decide whether a powerful family can be trusted. A story-led way to learn equity research, one window at a time.">
+<link rel="canonical" href="https://ashwin.top/equity-research-game/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ashwin.top/equity-research-game/">
+<meta property="og:title" content="The Ujjalgarh file"><meta property="og:description" content="Play a new analyst at a private equity fund with until Friday to decide whether a powerful family can be trusted. A story-led way to learn equity research, one window at a time.">
+<meta name="theme-color" content="#12302c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2312302c' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23cddb4c' d='M12 4h9v7h-9z'/%3E%3Cpath fill='%2346b8ea' d='M6 11h18v8H6z'/%3E%3Cpath fill='%23ef5a9f' d='M9 19h18v9H9z'/%3E%3Cpath fill='%23fff3b8' d='M13 21h4v4h-4zM20 21h4v4h-4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Rozha+One&display=swap">
+<style>
+/* One night palette in both themes. Part colours borrow from Indian banknotes. */
+:root{color-scheme:dark;--night:#12302c;--deep:#0b211e;--ink:#0b1c19;--paper:#e6eddb;--text:#edf2e3;--soft:#b9cbbd;--people:#ef5a9f;--quality:#46b8ea;--risk:#ff9b3d;--value:#cddb4c;--lit:#fff3b8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:62px}
+body{margin:0;background:var(--night);color:var(--text);font:500 17px/1.55 "Anek Latin","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0 0 14px;max-width:64ch}
+b{font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid var(--lit);outline-offset:3px}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(5vw,18px)}
+.btn{background:var(--people);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-weight:700;font-size:18px;padding:12px 20px;min-height:50px}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+#home{min-height:100vh;overflow:clip}
+#home .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 5%;align-items:end;min-height:100vh}
+#pitch{align-self:center;padding-block:28px;position:relative;z-index:1}
+#pitch h1{font-size:clamp(38px,4.3vw,60px);margin-bottom:14px}
+#pitch>p{font-size:18px;max-width:44ch}dfn{font-style:normal;font-weight:700;color:#9fdcf6}#open dfn{color:inherit}.doc dfn{color:inherit}#terms{border:3px solid var(--quality);margin-top:26px;max-width:72ch}#terms summary{padding:12px 16px;font-weight:700;cursor:pointer;min-height:48px}#terms dl{margin:0;padding:0 16px 12px;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 18px}#terms dt{font-weight:700;color:#9fdcf6}#terms dd{margin:0}@media(max-width:600px){#terms dl{display:block}#terms dd{margin-bottom:10px}}
+.acts{display:flex;flex-wrap:wrap;gap:12px 14px;margin:12px 0 14px}
+.btn.alt{background:var(--night);color:var(--text);border-color:var(--text)}
+.link{background:none;border:0;padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#pick{display:flex;gap:8px;margin:4px 0 14px}
+#pick select{flex:1;font:inherit;font-weight:700;font-size:16px;color:var(--text);background:var(--deep);border:3px solid var(--c);border-radius:0;padding:0 10px;height:48px}
+#pick button{flex:none;width:48px;height:48px;background:var(--deep);border:3px solid var(--c);display:grid;place-items:center}
+#pick button:disabled{opacity:.35;cursor:default}#pick path{fill:none;stroke:var(--text);stroke-width:3}
+#floor .tick{width:34px;min-height:34px;flex:none;padding:0;display:grid;place-items:center}
+#floor li{display:flex;align-items:center}
+#floor{padding-top:6px}
+#floor h2{font:700 22px/1.2 "Anek Latin",sans-serif;color:var(--c)}
+#floor p{font-size:16px;margin:4px 0 8px;color:var(--soft)}
+#floor ul{list-style:none;margin:0;padding:0}
+#floor li>*{display:flex;gap:10px;align-items:center;width:100%;min-height:34px;padding:3px 0;font-size:16px;line-height:1.3;text-align:left;background:none;border:0;color:var(--text);text-decoration:none}
+@media(pointer:coarse){#floor li a{min-height:44px}}
+#floor a:hover{text-decoration:underline;text-underline-offset:4px}
+.win{flex:none;width:15px;height:18px;border:2px solid var(--c);background:var(--deep)}
+.win.on{background:var(--lit);border-color:var(--lit)}
+.flag{margin-left:auto;color:var(--lit);font-size:14px;font-weight:600}
+#tower{display:block;width:100%;height:auto;max-height:100vh;overflow:visible;position:sticky;bottom:0}
+.fl{cursor:pointer}.fl .front{transition:transform .15s}
+.fl:hover .front,.fl.sel .front{stroke:var(--lit)}
+.fl:focus{outline:none}.fl:focus-visible .front{stroke:#fff;stroke-width:5}
+@media(max-width:820px){#home .wrap{gap:0 3%}#pitch h1{font-size:40px}#pitch p{font-size:17px}}
+@media(max-width:600px){#home .wrap{display:block;min-height:0}#pitch{padding-bottom:6px}#tower{position:static;max-height:none;margin:0 auto;max-width:520px}#floor{padding-bottom:24px}}
+</style>
+<div class="wrap">
+ <div id="pitch">
+  <h1>Would you buy a piece of this company?</h1>
+  <p>You have just left a software job to become the newest analyst at a Mumbai investment fund. On your third Monday, your boss asks whether the fund should trust a powerful family with ₹300 crore of other people's pension money. Each window in their building is one question you must answer first.</p>
+  <div id="floor" aria-live="polite"></div>
+ </div>
+ <svg id="tower" viewBox="0 0 560 760" role="group" aria-label="The Ujjalgarh Electric building. Each floor is a chapter and each window is a checklist item."></svg>
+</div>
+</main>
+
+<main id="chapter" hidden>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--ink);border-bottom:3px solid var(--people)}
+#bar .wrap{display:flex;align-items:center;gap:16px;height:60px}
+#bar button{background:none;border:0;font-weight:700;min-height:44px;padding:0;white-space:nowrap}
+#strip{display:flex;gap:7px;margin-left:auto}
+#strip a{display:grid;place-items:center;width:38px;height:44px;text-decoration:none;color:var(--text);position:relative}
+#strip i{width:28px;height:30px;border:2px solid var(--people);background:var(--night);font:700 15px/27px "Anek Latin",sans-serif;text-align:center}
+#strip .on i{background:var(--lit);border-color:var(--lit);color:var(--ink)}
+#strip .now::after{content:"";position:absolute;bottom:1px;width:28px;height:4px;background:var(--people)}
+#open{background:var(--people);color:var(--ink);overflow:hidden}
+#open .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%;align-items:end}
+#open h1{font-size:clamp(44px,7vw,92px);margin-bottom:22px}
+#open .txt{padding-block:clamp(36px,6vw,76px)}
+#open p{font-size:19px;font-weight:600}
+#open svg{display:block;width:100%;height:auto}
+#toc{position:relative}#toc summary{list-style:none;cursor:pointer;font-weight:700;min-height:40px;padding:5px 14px;border:3px solid var(--people)}#toc summary::-webkit-details-marker{display:none}
+#toc[open] summary{background:var(--people);color:var(--ink)}
+#toc>div{position:absolute;left:0;top:52px;width:min(340px,86vw);background:var(--ink);border:3px solid var(--people);padding:8px 14px;max-height:calc(100vh - 80px);overflow:auto}
+#toc a{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--text);text-decoration:none;line-height:1.25;--c:var(--people)}#toc a:hover{text-decoration:underline;text-underline-offset:4px}#toc .cur{font-weight:700;color:var(--lit)}
+@media(max-width:600px){#strip{display:none!important}#toc{margin-left:auto}#toc>div{left:auto;right:0}}
+@media(max-width:820px){#open .wrap{display:block}#open .txt{padding-bottom:10px}#strip{gap:0}#strip a{width:34px}#bar .long{display:none}}
+</style>
+<div id="bar"><div class="wrap"><button id="back">Back<span class="long"> to the building</span></button><details id="toc"><summary>Contents</summary><div></div></details><nav id="strip" aria-label="Items in this chapter"></nav></div></div>
+
+<header id="open"><div class="wrap">
+ <div class="txt">
+  <h1>Can you trust them?</h1>
+  <p>It is Monday morning in Mumbai, and you are three weeks into a job you are not sure you deserve. Until last month you wrote software for a living. Now you are the newest analyst at Kelvarna Capital, a <dfn>private equity</dfn> fund, which collects money from large investors and uses it to buy stakes in companies. Most of the ₹4,000 crore it manages is the retirement savings of teachers and nurses.</p>
+<p>At ten past nine Meera Sen, the partner who hired you, puts a thick file on your desk and waits until the others are out of earshot. "You have until Friday," she says.</p>
+ </div>
+ <svg viewBox="0 0 560 400" aria-hidden="true">
+  <g stroke="#0b1c19" stroke-width="4" stroke-linejoin="round">
+   <!-- desk -->
+   <path d="M20 300 150 205H560V300Z" fill="#b93a78"/><path d="M20 300H560V400H20Z" fill="#8d2559"/>
+   <!-- monitor -->
+   <path d="M330 222h70l14 22h-98z" fill="#12302c"/><path d="M355 180h22v50h-22z" fill="#12302c"/>
+   <path d="M252 40 268 28H494L478 40Z" fill="#cfd9c4"/><path d="M478 40 494 28V176L478 188Z" fill="#93a590"/>
+   <path d="M252 40H478V188H252Z" fill="#e6eddb"/><path d="M264 52H466V176H264Z" fill="#12302c"/>
+   <path d="M276 158 312 150 340 154 372 120 398 126 426 84 454 64" fill="none" stroke="#cddb4c" stroke-width="7"/>
+   <!-- file stack -->
+   <path d="M92 262 142 222H300L250 262Z" fill="#46b8ea"/><path d="M92 262H250V282H92Z" fill="#2b8dbb"/><path d="M250 262 300 222V242L250 282Z" fill="#1c6d95"/>
+   <path d="M80 236 130 196H288L238 236Z" fill="#ff9b3d"/><path d="M80 236H238V260H80Z" fill="#d97a1f"/><path d="M238 236 288 196V220L238 260Z" fill="#b05f12"/>
+   <path d="M112 226 146 199H250L216 226Z" fill="#e6eddb"/>
+   <!-- string tie around top file -->
+   <path d="M152 236V260M152 236 202 196" fill="none" stroke="#fff3b8" stroke-width="5"/>
+   <!-- tea -->
+   <path d="M452 236v36q0 14 24 14t24-14v-36z" fill="#cddb4c"/><ellipse cx="476" cy="236" rx="24" ry="9" fill="#a65a2a"/><path d="M500 244q20 0 17 15t-19 13" fill="none"/>
+  </g>
+ </svg>
+</div></header>
+
+<style>
+.item{border-bottom:3px solid var(--deep);padding-block:clamp(44px,6vw,84px)}
+.item:nth-of-type(even){background:#173b36}
+.item .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 7%;align-items:start}
+.item h2{font-size:clamp(32px,4vw,50px);margin-bottom:18px}
+.item h3{font:700 19px/1.25 "Anek Latin",sans-serif;margin:24px 0 8px;color:var(--people)}
+.item ul{margin:0 0 14px;padding-left:20px;max-width:62ch}.item li{margin-bottom:6px}.item li::marker{color:var(--people)}
+.top{display:flex;gap:18px;align-items:start;justify-content:space-between}
+.mark{flex:none;width:44px;height:52px;background:none;border:0;padding:4px 8px}
+.mark path{fill:transparent;stroke:var(--soft);stroke-width:2.5}
+.mark[aria-pressed=true] path{fill:var(--people);stroke:var(--people)}
+.deal{border:3px solid var(--quality);padding:12px 16px;margin-top:20px;max-width:64ch}
+.deal b{color:var(--quality)}
+.ev{position:sticky;top:88px}
+.doc{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:24px 24px 18px;font-size:16px}
+.doc h4{font:400 25px/1.1 "Rozha One",Georgia,serif;margin:0 0 4px}
+.doc .src{font-size:14px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.doc mark{background:#f79ac5;color:inherit;padding:1px 4px;margin:0 -4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.doc table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.doc th,.doc td{padding:8px 4px;text-align:right;border-bottom:1.5px solid #9fb09f;font-weight:500}
+.doc th:first-child,.doc td:first-child{text-align:left}.doc thead th{font-weight:700}
+.doc tr.hot td{background:#f79ac5;font-weight:700}
+.side{font-size:15px;color:var(--soft);margin:20px 0 0}
+.q{margin-top:clamp(34px,5vw,56px);background:var(--ink);border:3px solid var(--people);padding:clamp(20px,3vw,34px)}
+.q h3{font:400 clamp(24px,2.6vw,32px)/1.12 "Rozha One",Georgia,serif;color:var(--text);margin:0 0 18px;max-width:34ch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts button{text-align:left;padding:14px 16px;min-height:62px;background:var(--night);border:3px solid var(--soft);line-height:1.35;font-weight:600}
+.opts button:not(:disabled):hover{border-color:var(--lit)}
+.opts button:disabled{cursor:default;color:var(--text);opacity:1}
+.opts .right{background:var(--lit);color:var(--ink)!important;border-color:var(--lit)}
+.opts .wrong{border-color:var(--risk);border-style:dashed}
+.opts small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.why{margin-top:18px}.why p:last-child{margin:0}
+@media(max-width:820px){.item .grid,.opts{grid-template-columns:minmax(0,1fr)}.ev{position:static}.doc{padding:18px 16px 14px;box-shadow:6px 6px 0 var(--ink);margin-right:6px}}
+</style>
+
+<section class="item" id="background"><div class="wrap"><style>#cast{list-style:none;margin:0;padding:0;border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink);background:var(--paper);color:var(--ink)}#cast li{min-height:112px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center;margin:0;padding-right:16px;border-bottom:3px solid var(--ink)}#cast li:last-child{border:0}#cast svg{display:block;width:112px;height:100%;min-height:88px;align-self:stretch;border-right:3px solid var(--ink)}#cast b{font:400 23px/1.1 "Rozha One",Georgia,serif;display:block}#cast span{font-size:16px;line-height:1.35;display:block;margin-top:3px}@media(max-width:600px){#cast li{grid-template-columns:88px minmax(0,1fr);gap:12px}#cast svg{width:88px}#cast span{font-size:15px}}</style><div class="grid"><div>
+ <div class="top"><h2>Why Meera chose you</h2></div>
+<p>The file is about Ujjalgarh Electric, a cable and transformer maker from a small town that grew up around its factory. Its share price has tripled in two years, and the family that runs it now wants ₹300 crore from your fund to build a new business in electric-vehicle cables. In return, the fund would own about 7% of the company. Another fund is ready with an offer of its own, so the family wants an answer by Friday, when your <dfn>investment committee</dfn>, the partners who approve every deal, meets at eleven.</p>
+<p>The Kothiwal family owns 54%, which makes them the <dfn>promoter</dfn>, the people who control the company. With 7%, your fund would be a <dfn>minority shareholder</dfn>, and it could not stop them from doing anything.</p>
+<p>Meera has been in that position before. Six years ago she invested ₹180 crore in a food company whose promoter moved the profits into his own private firms, one approved payment at a time, until there was nothing left to recover. The warnings had been sitting in published papers all along, and nobody had read them.</p>
+<p>"I don't want a <dfn>valuation model</dfn> yet," she tells you, meaning the spreadsheet that works out what a company is worth. "First I want to know whether we can trust these people. Everyone else in this office has already fallen in love with the deal, and you have not."</p>
+</div><ul id="cast">
+ <li><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0H120V120H0Z" fill="#a52d68"/><g stroke="#0b1c19" stroke-width="4" stroke-linejoin="round"><path d="M26 60Q20 8 60 8T94 60L98 96H22Z" fill="#0b1c19"/><path d="M8 124Q8 92 44 88H76Q112 92 112 124Z" fill="#ff9b3d"/><path d="M48 70H72V90L60 102 48 90Z" fill="#a9643c"/><path d="M36 38Q36 18 60 18T84 38V60Q82 82 60 82T36 60Z" fill="#c07a4c"/><path d="M34 44Q40 14 66 16 84 18 88 44 74 38 66 28 54 42 34 44Z" fill="#0b1c19"/><path d="M39 46H57V59H39ZM65 46H83V59H65ZM57 51H65" fill="#e6eddb"/><path d="M53 71H68" fill="none"/></g></svg><div><b>Meera Sen</b><span>The partner who hired you. She will present your findings to the committee on Friday.</span></div></li>
+ <li><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0H120V120H0Z" fill="#1f7cab"/><g stroke="#0b1c19" stroke-width="4" stroke-linejoin="round"><path d="M8 124Q8 92 44 88H76Q112 92 112 124Z" fill="#e6eddb"/><path d="M48 70H72V90L60 102 48 90Z" fill="#9c5c36"/><path d="M36 38Q36 18 60 18T84 38V60Q82 82 60 82T36 60Z" fill="#b87246"/><path d="M33 40Q30 10 58 10 92 8 87 40L80 32Q60 34 46 26Z" fill="#0b1c19"/><path d="M36 58Q40 66 50 64H70Q80 66 84 58V62Q82 84 60 84T36 62Z" fill="#0b1c19"/><path d="M52 71Q60 76 69 70" fill="none" stroke="#e6eddb"/><path d="M48 46V51M72 46V51" stroke-width="5"/><path d="M52 90 60 102 68 90" fill="none"/></g></svg><div><b>Kabir</b><span>The senior associate at the next desk. He found this deal, and his promotion depends on it.</span></div></li>
+ <li><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0H120V120H0Z" fill="#c06613"/><g stroke="#0b1c19" stroke-width="4" stroke-linejoin="round"><path d="M8 124Q8 92 44 88H76Q112 92 112 124Z" fill="#7a2130"/><path d="M48 70H72V90L60 102 48 90Z" fill="#ad6f43"/><path d="M36 38Q36 18 60 18T84 38V60Q82 82 60 82T36 60Z" fill="#c98a5a"/><path d="M34 42Q30 14 60 12T86 42L80 30Q60 20 42 30Z" fill="#cfd9c4"/><path d="M42 66Q50 58 60 63 70 58 78 66 68 70 60 67 52 70 42 66Z" fill="#cfd9c4"/><path d="M47 45V50M73 45V50" stroke-width="5"/><path d="M40 39H54M66 39H80" stroke="#cfd9c4" stroke-width="5"/><path d="M53 75H67" fill="none" stroke-width="3"/><path d="M44 88H76V98H44Z" fill="#7a2130"/><path d="M60 98V122" fill="none"/></g></svg><div><b>Devendra Kothiwal</b><span>The chairman of Ujjalgarh Electric and the head of the family that controls it.</span></div></li>
+</ul></div></div></section>
+
+<section class="item" id="governance"><div class="wrap"><div class="grid"><div>
+ <div class="top"><h2>The auditor who left early</h2></div>
+<p>Meera has written six questions about the family's integrity inside the cover, and the first is about its record. You have never investigated anyone, so you begin with the announcements the company is legally required to file with the stock exchange. Kabir walks past, sees the stack and laughs. "Nobody reads those," he says, and you realise that this is exactly what went wrong for Meera six years ago.</p>
+<p>By eleven o'clock you have found a letter from August 2023. The company's <dfn>statutory auditor</dfn>, the outside firm legally required to check its accounts, had resigned two years into a five-year term and given a reason so vague that it could have meant anything. You ring the firm and ask for Mr Raman, the partner who signed the letter. The receptionist goes quiet, and then she says that he does not take calls about Ujjalgarh.</p>
+<h3>What you're checking: track record of governance</h3>
+<p><dfn>Governance</dfn> is how a company is run and whether it treats all its shareholders fairly. You study the last ten years to see what the promoter did when his interest clashed with that of minority shareholders. That means orders from <dfn>SEBI</dfn> (the stock market regulator), <dfn>restatements</dfn> (accounts corrected after they were published), late filings, and how small shareholders were treated in mergers, <dfn>buybacks</dfn> (the company buying back its own shares) and <dfn>rights issues</dfn> (new shares offered to existing shareholders first).</p>
+<h3>Why it matters</h3>
+<p>A company's margins tend to drift back towards the industry average, but the character of the people running it rarely changes. A promoter who has taken value from shareholders once usually still has the control to do it again.</p>
+<h3>Red flags</h3>
+<ul><li>The auditor resigns mid-term with a vague reason, the strongest warning on the checklist.</li>
+<li>The audit report carries repeated <dfn>qualifications</dfn> (points the auditor disagrees with) or an <dfn>emphasis of matter</dfn> (a point the auditor wants you to notice).</li>
+<li>The company discloses less as results get worse, for example by stopping its <dfn>concalls</dfn> (results calls with investors).</li>
+<li>It <dfn>raises equity</dfn> (sells new shares) near a share-price high and then misses the plan the money was for.</li>
+</ul>
+</div><div class="ev"><div class="doc">
+ <h4>Resignation of statutory auditor</h4><p class="src">Letter to the board, 14 August 2023</p>
+ <p>We were appointed for a term of five years from the 2021 annual general meeting.</p>
+ <p>We hereby resign with immediate effect <mark>due to pre-occupation with other assignments.</mark></p>
+ <p>We request the board to take this on record.</p>
+</div><p class="side">Quarterly results were due in the same week.</p></div></div>
+<div class="q" data-q="governance"></div></div></section>
+
+<section class="item" id="board"><div class="wrap"><div class="grid"><div>
+ <div class="top"><h2>A board that never says no</h2></div>
+<p>The letter was addressed to the board of directors, so somebody there must have read it and decided not to ask questions. You open the <dfn>data room</dfn>, the private online folder where a company shares its papers with a possible investor, and look up the <dfn>independent directors</dfn>. They are supposed to have no ties to the promoter, yet one is the family's lawyer, another approved their first bank loan, and nine years of minutes do not show a single vote against anything.</p>
+<p>Only N. Fernandes, a retired engineer who joined last year, has no connection to the family. He answers on the second ring and listens to your question about the auditor. "I can't discuss that," he says, and you hear him close a door. "But if I were in your place, I would read note 38." Then the line goes dead.</p>
+<h3>What you're checking: board independence</h3>
+<p>You want to know whether these directors can really say no, so you check how each one knows the family, how long they have served, whether they attend, and whether outsiders run the <dfn>audit committee</dfn> (which oversees the accounts) and the <dfn>remuneration committee</dfn> (which sets pay).</p>
+<h3>Why it matters</h3>
+<p>The board is the only formal check between the promoter and the minority shareholder. Famous names prove nothing, so you look for evidence of disagreement, such as a family deal that was once blocked.</p>
+<h3>Red flags</h3>
+<ul><li>Independent directors are the family's old associates, or sit on several of its companies.</li>
+<li>They have served for too long, or keep leaving without explanation.</li>
+<li>One resigns for "personal reasons" just before bad news.</li>
+<li>The <dfn>CFO</dfn> (chief financial officer) is a family member, or the job keeps changing hands.</li>
+</ul>
+<p class="deal"><b>In private equity,</b> a fund often negotiates a <dfn>board seat</dfn>. On this board, yours would be one voice among people who have never disagreed with the family.</p>
+</div><div class="ev"><div class="doc">
+ <h4>Independent directors</h4><p class="src">Annual report 2026, with your notes from the data room</p>
+ <table><thead><tr><th>Director</th><th>Years</th><th>Dissents</th></tr></thead><tbody>
+ <tr><td><b>R. Bhandary</b><br><mark>The family's lawyer</mark></td><td>9</td><td>0</td></tr>
+ <tr><td><b>S. Pillai</b><br><mark>Their former banker</mark></td><td>9</td><td>0</td></tr>
+ <tr><td><b>A. Dutta</b><br><mark>On two other family boards</mark></td><td>7</td><td>0</td></tr>
+ <tr><td><b>N. Fernandes</b><br>Retired engineer, no known ties</td><td>1</td><td>0</td></tr>
+ </tbody></table>
+</div><p class="side">Three of the four already had a relationship with the family.</p></div></div></div></section>
+
+<section class="item" id="rpt"><div class="wrap"><div class="grid"><div>
+ <div class="top"><h2>The drip in note 38</h2></div>
+<p>On Tuesday night the office empties out and leaves you alone with the annual report. Note 38 is on page 214, where few readers ever arrive, and it lists every deal between Ujjalgarh and the Kothiwals' private businesses. At first you cannot see what Fernandes meant, because each one was disclosed, approved and perfectly legal. Then you notice a <dfn>royalty</dfn>, a fee the company pays for using the Ujjalgarh name, which the family has quietly kept in a firm of its own.</p>
+<p>You remember how Meera's food company was emptied, one approved payment at a time, and you reach for a calculator.</p>
+<h3>What you're checking: related party transactions</h3>
+<p>A <dfn>related party transaction</dfn>, or <dfn>RPT</dfn>, is any deal between the company and people or businesses connected to its promoter, including sales, purchases, royalties, rent, loans and <dfn>guarantees</dfn> (promises to repay someone else's debt).</p>
+<h3>How to read them</h3>
+<ul><li>Read five to ten years side by side to see the trend.</li>
+<li>Convert every RPT into a percentage of <dfn>PAT</dfn> (profit after tax), the profit that belongs to shareholders.</li>
+<li>Ask whether the deal was at <dfn>arm's length</dfn>, on terms two unconnected companies would have agreed.</li>
+<li>Watch for any RPT that grows faster than revenue.</li>
+</ul>
+<h3>Why it matters</h3>
+<p>This is the main route by which value leaves a listed company. It is rarely one large theft, and more often a small, approved payment that grows every year.</p>
+</div><div class="ev"><div class="doc">
+ <h4>Note 38: related parties</h4><p class="src">₹ crore, years ending March</p>
+ <table><thead><tr><th></th><th>2022</th><th>2024</th><th>2026</th></tr></thead><tbody>
+ <tr><td>Revenue</td><td>1,200</td><td>1,700</td><td>2,400</td></tr>
+ <tr><td>PAT</td><td>84</td><td>119</td><td>160</td></tr>
+ <tr><td>Royalty to Kothiwal Brands</td><td>6</td><td>12</td><td>24</td></tr>
+ <tr><td>Copper from Kothiwal Metals</td><td>155</td><td>220</td><td>310</td></tr>
+ <tr><td>Loan to Kothiwal Estates</td><td>40</td><td>40</td><td>40</td></tr>
+ </tbody></table>
+</div><p class="side">The loan is <dfn>unsecured</dfn>, which means nothing was pledged against it, and it is renewed every March. A loan that is never repaid works like an investment made with shareholders' money.</p></div></div>
+<div class="q" data-q="rpt"></div></div></section>
+
+<section class="item" id="crossholdings"><div class="wrap"><div class="grid"><div>
+ <div class="top"><h2>Who owns the exciting part?</h2></div>
+<p>The royalty goes to a firm called Kothiwal Brands, so on Wednesday morning you look up its address in the public register of companies. Three more family companies share that address, and one of them makes cables for electric-vehicle chargers. This is the business that made the share price triple, and the one your ₹300 crore is supposed to build. When you draw the group on a sheet of paper, you see that the family owns 51% of it, while the company you would be investing in owns only 49%.</p>
+<p>That afternoon Devendra Kothiwal visits the office with a box of sweets and greets everyone by name. You ask him why the charging business sits outside the listed company, and his smile stays exactly where it was. "We are careful people," he says. "Look at our bad year. My family tightened its belt before anyone else did."</p>
+<h3>What you're checking: cross holdings</h3>
+<p><dfn>Cross holdings</dfn> are stakes that companies in the same group own in one another. You map what the listed company owns, who owns it, and which <dfn>unlisted</dfn> firms (not traded on a stock exchange) belong to the promoter.</p>
+<h3>Why it matters</h3>
+<p>A complicated structure is rarely an accident. It hides where profit is really earned and gives cash a respectable route out. If the growth is booked in the promoter's unlisted company, you can be right about the business and still earn nothing from it.</p>
+<h3>Red flags</h3>
+<ul><li>An unlisted promoter company works in the same or a nearby line of business.</li>
+<li>The listed company's <dfn>balance sheet</dfn> (its list of what it owns and owes) holds large investments in group companies.</li>
+<li>The structure grew more complex after the company raised money.</li>
+<li>A new <dfn>subsidiary</dfn> or <dfn>joint venture</dfn> holds the most exciting business, and the promoter owns part of it directly.</li>
+</ul>
+</div><div class="ev"><div class="doc">
+ <h4>Your sketch of the group</h4><p class="src">From registrar filings</p>
+ <svg viewBox="0 0 440 330" style="display:block;width:100%" role="img" aria-label="The Kothiwal family owns 54% of listed Ujjalgarh Electric, 100% of Kothiwal Brands and Kothiwal Metals, and 51% of the EV charging company. Ujjalgarh owns the other 49%.">
+  <g fill="none" stroke="#0b1c19" stroke-width="3"><path d="M160 52V120M60 52V252M288 40H380V252" /><path d="M200 172V222H330V252"/><path d="M288 40H380V252" stroke="#d6267a" stroke-width="7"/></g>
+  <g stroke="#0b1c19" stroke-width="3"><path d="M30 12H288V56H30Z" fill="#fff3b8"/><path d="M96 120H304V174H96Z" fill="#46b8ea"/><path d="M4 252H190V312H4Z" fill="#fff"/><path d="M226 252H436V312H226Z" fill="#f79ac5"/></g>
+  <g font-family="Anek Latin,sans-serif" font-weight="700" font-size="18" fill="#0b1c19" text-anchor="middle"><text x="159" y="40">Kothiwal family</text><text x="200" y="143">Ujjalgarh Electric</text><text x="200" y="163" font-size="15" font-weight="500">listed, what you'd buy</text><text x="97" y="278">Brands and Metals</text><text x="97" y="299" font-size="15" font-weight="500">private</text><text x="331" y="278">EV charging cables</text><text x="331" y="299" font-size="15" font-weight="500">private</text><text x="187" y="95">54%</text><text x="34" y="95">100%</text><text x="410" y="150">51%</text><text x="256" y="213">49%</text></g>
+ </svg>
+</div><p class="side">With 51%, the family decides where orders are booked.</p></div></div></div></section>
+
+<section class="item" id="pay"><div class="wrap"><div class="grid"><div>
+ <div class="top"><h2>The year profit fell</h2></div>
+<p>A claim like that can be checked, and on Thursday morning you find the bad year in the accounts. It is the year that ended in March 2023, when copper prices jumped and profit fell. It is also the last year Mr Raman checked before he resigned.</p>
+<p>Kabir pulls up a chair. He has spent eight months on this deal, and the other fund is now calling the family every day. He runs a finger down your table, where family pay is the same share of profit in four years out of five, and tells you gently that there is nothing here. You would like to believe him, because he has been kind to you since your first day, but it is the fifth year that Devendra was talking about.</p>
+<h3>What you're checking: promoter remuneration</h3>
+<p><dfn>Promoter remuneration</dfn> is everything the family earns from the company, including salary, commission, <dfn>perquisites</dfn> (benefits such as cars and housing) and <dfn>ESOPs</dfn> (employee stock options). You compare it with PAT, with non-family executives, and with what happened in bad years.</p>
+<h3>Why it matters</h3>
+<p>Pay is the easiest test of restraint, because the numbers are public. When PAT falls and family pay still rises, the promoter has shown you whose claim on the money he puts first.</p>
+<h3>A rough guide</h3>
+<ul><li>Above roughly 4 to 5% of PAT, family pay needs an explanation.</li>
+<li>Above 10% of PAT, you treat it as a permanent cost and deduct it from your earnings estimate.</li>
+<li>If the professional <dfn>CEO</dfn> earns a small fraction of what the family does, the family probably holds the real authority.</li>
+</ul>
+</div><div class="ev"><div class="doc">
+ <style>.bars div{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:6px 0;font-variant-numeric:tabular-nums}.bars i{display:flex;align-items:center;height:32px;background:#46b8ea;border:2px solid var(--ink);font-style:normal;font-weight:700;padding-left:8px}.bars span:last-child{text-align:right}.bars .hd{font-weight:700;font-size:14px;border-bottom:2px solid var(--ink)}.bars .hot{background:#f79ac5;margin:0 -8px;padding-inline:8px;font-weight:700}</style>
+ <h4>Profit and family pay</h4><p class="src">₹ crore, years ending March</p>
+ <div class="bars"><div class="hd"><span>Year</span><span>PAT</span><span>Family pay</span></div>
+ <div><span>2022</span><i style="width:52.5%">84</i><span>5.0</span></div>
+ <div class="hot"><span>2023</span><i style="width:38.75%">62</i><span>5.6</span></div>
+ <div><span>2024</span><i style="width:74.4%">119</i><span>7.1</span></div>
+ <div><span>2025</span><i style="width:87.5%">140</i><span>8.4</span></div>
+ <div><span>2026</span><i style="width:100%">160</i><span>9.6</span></div></div>
+</div><p class="side">The top non-family executive earned ₹1.1 crore in 2026.</p></div></div>
+<div class="q" data-q="pay"></div></div></section>
+
+<section class="item" id="name"><div class="wrap"><div class="grid"><div>
+ <div class="top"><h2>Three names, one factory</h2></div>
+<p>It is late on Thursday, and the committee meets in the morning. At the bottom of Meera's file you find a photograph of the factory gate from 1994, with a young Devendra standing beside his father. The sign above them says Ujjalgarh Wires, a name that nobody has mentioned to you all week.</p>
+<p>Meera's last question asks whether the company has ever changed its name, and until now you had assumed it was there to fill the page. You write down the dates and put the stock market's favourite themes beside them. The factory has been making the same wires for thirty-two years, but the name above its gate has followed the market each time.</p>
+<h3>What you're checking: change in name of company</h3>
+<p>You trace every change of name and business line, and check whether the auditor, the <dfn>registered office</dfn> (the company's official address) or the business model changed around the same date.</p>
+<h3>Why it matters</h3>
+<p>Some companies simply outgrow an old name. Others borrow whatever theme investors are paying for, which tends to bring a short <dfn>re-rating</dfn> (the market paying a higher price for the same profit) followed by poor long-term returns.</p>
+<h3>Red flags</h3>
+<ul><li>The new name belongs to a fashionable sector, but the revenue does not.</li>
+<li>The name or line of business has changed several times across market cycles.</li>
+<li>The change came with a <dfn>stock split</dfn> (each share divided into smaller ones), a <dfn>bonus issue</dfn> (free extra shares for existing shareholders) or a <dfn>preferential allotment</dfn> (new shares sold to selected investors).</li>
+</ul>
+</div><div class="ev"><div class="doc">
+ <style>.tl{list-style:none;margin:0!important;padding:0!important}.tl li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:12px 0;margin:0;border-bottom:1.5px solid #9fb09f}.tl li:last-child{border:0}.tl b:first-child{font:400 24px/1.1 "Rozha One",serif}</style>
+ <h4>Certificates of incorporation</h4><p class="src">Name history, with what the market loved that year</p>
+ <ul class="tl"><li><b>1994</b><span><b>Ujjalgarh Wires</b><br>The company makes wires.</span></li>
+ <li><b>2007</b><span><b>Ujjalgarh Infra</b><br>Infrastructure stocks are soaring, and the company still makes wires.</span></li>
+ <li><b>2022</b><span><b>Ujjalgarh Electric</b><br>Electric vehicles are the new theme, but <mark>they bring in only 3% of revenue in 2026.</mark> A bonus issue followed in the same quarter.</span></li></ul>
+</div><p class="side">On its own this proves little, but it matches the other five items.</p></div></div></div></section>
+
+<section class="item" id="verdict"><div class="wrap">
+ <style>#verdict .wrap{max-width:1000px}.meera{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:end;margin-bottom:0}.meera svg{display:block;width:100%}.meera div{padding-bottom:22px}#after{margin-top:34px}#after ul{max-width:68ch}@media(max-width:560px){.meera{grid-template-columns:92px minmax(0,1fr);gap:16px}}</style>
+ <div class="meera"><svg viewBox="0 0 150 170" role="img" aria-label="Meera"><g stroke="#0b1c19" stroke-width="4" stroke-linejoin="round"><path d="M34 74Q30 14 78 14T122 76L126 128H30Z" fill="#0b1c19"/><path d="M10 170Q12 122 60 118H96Q140 122 142 170Z" fill="#ff9b3d"/><path d="M62 96H92V124L77 140 62 124Z" fill="#a9643c"/><path d="M48 54Q48 30 78 30T108 54V80Q104 108 78 108T48 80Z" fill="#c07a4c"/><path d="M46 58Q56 28 84 30 102 32 110 58 92 52 84 40 70 56 46 58Z" fill="#0b1c19"/><path d="M52 64H73V79H52ZM83 64H104V79H83ZM73 70H83" fill="#e6eddb"/><path d="M70 94H88" fill="none"/></g></svg>
+ <div><h2>Friday, 10:00 am</h2><p>At ten o'clock Meera shuts her door and reads all six of your pages without looking up. Through the glass you can see Kabir on the phone, telling somebody that it is nearly done.</p><p>"The committee meets in an hour," she says at last, "and if we don't take this deal, the other fund will have it by tonight. What do I tell them?"</p></div></div>
+ <div class="q" data-q="verdict" style="margin-top:0"></div>
+ <div id="after" hidden>
+  <h2>How to explain this in a review</h2>
+<ul><li><b>Integrity is a gate and not a score.</b> A company with nine good answers and one governance failure is still a no.</li>
+<li><b>Judge the promoter by what he did.</b> Auditor resignations, RPTs and pay in bad years are all on record, whatever the presentation says.</li>
+<li><b>Follow the cash and the growth.</b> Convert every RPT into a percentage of PAT, and check which company in the group owns the business everyone is excited about.</li>
+</ul>
+<details id="terms"><summary>Terms you will hear at work</summary><dl></dl></details>
+<h2 style="margin-top:40px">At 4:40 pm your phone rings</h2>
+<p>The committee agrees to wait two weeks. To everyone's surprise the Kothiwals agree to wait as well, and you wonder why a family with another offer in its hand would do that. Kabir has not spoken to you since the meeting.</p>
+<p>You are packing your bag when an unknown number appears on your screen, and you know who it is before he says his name. Mr Raman will tell you why he resigned, but he wants something first. "You have found out whether they are honest," he says. "Now find out whether they are any good at running that company. When you have the answer, you will understand my letter."</p>
+<p>That is the next chapter, and it has not been built yet.</p>
+<button class="btn" id="home2">See the building</button>
+  <button id="again" style="background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;margin:12px 0 0 18px">Clear this chapter and start again</button>
+ </div>
+</div></section>
+<p class="wrap" style="padding-block:24px;font-size:14px;color:var(--soft);max-width:1200px">Ujjalgarh Electric, its people and all its numbers are made up for this story.</p>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ---------- content ---------- */
+const FLOORS=[ // bottom of the building first; x is the sideways shift of each block
+ ['people','Can you trust them?','Integrity',40,['governance:Track record of governance','board:Board independence','rpt:Related party transactions','crossholdings:Cross holdings','pay:Promoter remuneration','name:Change in name of company']],
+ ['people','Are they any good?','Competency',84,['Promise versus delivery','Aggression in capex and growth','Capital allocation record','Depth of the team','Readiness for growth, succession']],
+ ['people','Do they win when you win?','Skin in the game',130,['Promoter holding over time','Unrelated businesses','Family dynamics']],
+ ['quality','Is this a good pond?','Quality of business',96,['Industry and market share','Wealth created so far','Competition and pricing power','Regulation']],
+ ['quality','Why does this one win?','Company economics',60,['Moat','Margins and RoCE against peers','DuPont, RoE and RoCE','Consistency across cycles','Capital needed to grow']],
+ ['quality','Is the profit real cash?','Cash flow',28,['EBITDA to operating cash','Consistency of cash flow','Working-capital cycle','Capex and free cash flow','Asset turn over time','Dividends and tax paid']],
+ ['risk','What could break it?','Business risk',72,['Disruption and competition','Business cycle','Corporate actions, contingent liabilities','Key man risk','Regulatory risk']],
+ ['risk','Do the numbers agree?','Forensics',50,['Revenue to cash, net worth check','Depreciation, tax, other income','Capex against capacity, CWIP','Common-size, Beneish M-score','Receivables, loans, legal fees','Auditor comments and fees']],
+ ['risk','Can it survive a bad year?','Financial risk',84,['Leverage and debt growth','Type of leverage','Interest coverage','Promoter pledge and group debt','Contingent liabilities, guarantees']],
+ ['risk','Who sits beside you?','Ownership',118,['Promoter ownership and float','Domestic and foreign institutions','Large investors in and out','Who buys next, and why']],
+ ['risk','Can you get out?','Character of the stock',88,['Liquidity','Volatility','Price behaviour in events','Technical view']],
+ ['value','How do you price it?','Method',170,['Which valuation method fits']],
+ ['value','What moves the price?','Triggers',150,['Triggers you can measure','Triggers you can observe']],
+ ['value','Is there a better one?','Relative attractiveness',128,['The sector','The peers']],
+ ['value','What if you are wrong?','Margin of safety',146,['Downside','Sensitivity']],
+ ['value','So, do you buy?','Probability',176,['Scenarios and expected outcome']]
+].map(([part,q,name,x,items])=>({part,q,name,x,items:items.map(s=>{const m=s.match(/^([a-z]+):(.+)$/);return m?{id:m[1],t:m[2]}:{t:s}})}));
+const PART={people:'The people',quality:'Quality',risk:'Risk',value:'Valuation'};
+const ITEMS=FLOORS[0].items.map(i=>i.id), SECTIONS=['background',...ITEMS,'verdict'];
+
+const Q={
+ governance:{q:'It is only item one. What do you do about the resignation?',a:2,o:['Note it, then see whether PAT fell that year','Move on, since the new auditor signed off','Treat it as a veto until it is fully explained','Ask management why, and accept their answer'],
+  why:'<p>Auditors rarely walk away from a five-year appointment, so a vague reason is a warning in itself. An unknown replacement\u2019s clean report does not explain it, and management may be the reason the auditor left.</p><p>A veto is not an accusation of fraud. It means that no other strength counts until the resignation has been explained.</p>'},
+ rpt:{q:'Which RPT takes a bigger share of PAT every year?',a:1,o:['The copper, since \u20b9310 crore is the largest','The royalty, up fourfold as revenue doubled','The loan, as \u20b940 crore keeps being renewed','None of them, since the board approved each'],
+  why:'<p>Convert each line into a share of PAT. The royalty was \u20b96 crore out of \u20b984 crore in 2022, which is 7%, and by 2026 it was \u20b924 crore out of \u20b9160 crore, which is 15%. (It is charged before tax, so the exact effect on PAT is slightly smaller.)</p><p>The copper is larger, but it grew in line with revenue, so the question there is whether the price is at arm\u2019s length. The loan is a concern too, although it has not grown.</p>'},
+ pay:{q:'Kabir says 6% of PAT is fine and the ratio is stable. What does 2023 tell you?',a:0,o:['Pay rose as PAT fell, so they come first','Pay hit 9%, still below the 10% danger line','Profit bounced back, so one bad year is noise','Pay went up \u20b90.6 crore, too little to matter'],
+  why:'<p>PAT fell 26% in 2023 while family pay rose 12%. The extra amount was small, but it shows what the family chose in the one year when somebody had to accept less.</p><p>Kabir is also wrong about the normal years, because 6% of PAT is already above the 4 to 5% at which you should ask for an explanation.</p>'},
+ verdict:{q:'What do you recommend to Meera?',a:3,o:['Score it six out of ten and study the business','Go ahead, with a higher discount rate for risk','Reject it for good, as the family is dishonest','Put it on hold until the auditor is explained'],
+  why:'<p>A score of six out of ten would bury the one fact that matters most. A higher <dfn>discount rate</dfn> (the yearly return you demand for taking a risk) would pretend that a governance problem can be fixed by paying a lower price. Rejecting the company for good goes too far, because you have found a pattern and not proof.</p><p>So you recommend a hold, and you write down exactly what would change your mind. Meera is silent for a moment. \u201cSix years ago I would have given a great deal for these six pages,\u201d she says. \u201cNow go and find me that auditor.\u201d</p>'}
+};
+
+const TERMS=[['Data room','The private online folder where a company shares its papers with a possible investor.'],['Investment committee','The senior people in a fund who approve or reject every deal.'],['Promoter','The person or family that founded or controls a listed company in India.'],['Minority shareholder','Anyone who owns too few shares to control decisions.'],['Statutory auditor','The outside firm that the law requires to check a company\u2019s accounts.'],['RPT','Related party transaction: a deal between the company and its promoter\u2019s family or businesses.'],['Arm\u2019s length','On terms that two unconnected companies would have agreed.'],['PAT','Profit after tax, the profit that belongs to shareholders.'],['Cross holdings','Stakes that companies in one group own in each other.'],['Qualification','A point in the audit report where the auditor disagrees with the accounts.'],['Emphasis of matter','A point the auditor accepts but wants every reader to notice.'],['Rights issue','New shares offered to existing shareholders first.'],['Preferential allotment','New shares sold to selected investors only.'],['Bonus issue','Free extra shares given to existing shareholders. The value of the company does not change.'],['Re-rating','The market paying a higher multiple of the same profit.'],['Discount rate','The yearly return an investor demands, higher when the risk is higher.']];
+
+/* ---------- saved progress: per-key timestamps so two devices merge cleanly ---------- */
+const isDone=id=>!!S.done[id]&&S.done[id].on!==false;
+const KEY='ujjalgarh-v1', blank=()=>({done:{},ans:{},mark:{},last:{id:'',t:0},reset:0});
+let S=blank(), doc=null, ready=false, timer, busy=false, again=false;
+const merge=(a,b)=>{const r=blank();r.reset=Math.max(a.reset||0,b.reset||0);
+ for(const k of['done','ans','mark'])for(const s of[a,b])for(const[i,v]of Object.entries(s[k]||{}))if(v&&v.t>r.reset&&(!r[k][i]||v.t>r[k][i].t))r[k][i]={...v};
+ for(const s of[a,b])if(s.last&&s.last.t>r.reset&&s.last.t>r.last.t)r.last={...s.last};return r};
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+try{S=merge(S,JSON.parse(localStorage.getItem(KEY))||blank())}catch{}
+const push=async()=>{if(!doc||!ready)return;if(busy){again=true;return}busy=true;try{await doc.set(JSON.parse(JSON.stringify(S)))}catch{}busy=false;if(again){again=false;push()}};
+const save=()=>{local();clearTimeout(timer);timer=setTimeout(push,900)};
+(async()=>{try{
+ const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);const id=await user?.id();if(!db||!id)return;
+ doc=db.doc('data/users/'+id+'/progress');
+ doc.onSnapshot(s=>{ if(s.metadata?.fromCache)return; const before=JSON.stringify(S);
+  if(s.exists)S=merge(S,s.data()); const first=!ready;ready=true;
+  if(JSON.stringify(S)!==before){local();paint()} if(first)save();
+ },()=>{});
+}catch{}})();
+
+/* ---------- the building ---------- */
+const col={people:['#ef5a9f','#a52d68','#ffa3cb'],quality:['#46b8ea','#1f7cab','#9fdcf6'],risk:['#ff9b3d','#c06613','#ffcb95'],value:['#cddb4c','#8b981f','#ecf4a4']};
+let sel=0;
+const tower=()=>{const H=36,W=49,D=30,U=18,base=706;let g='';
+ // night: moon, pylons and lines behind, ground in front
+ g+=`<circle cx="456" cy="92" r="38" fill="#e6eddb"/><circle cx="440" cy="82" r="38" fill="#12302c"/>`;
+ const py=(x,s)=>`<g transform="translate(${x} ${base}) scale(${s})" fill="none" stroke="#2c5a52" stroke-width="5"><path d="M-34 0-8-190V-230L0-250 8-230V-190L34 0M-52-190H52M-42-150H42M-27-50 18-118M27-50-18-118M-31-20 27-50M31-20-27-50"/></g>`;
+ g+=py(22,1)+py(520,1.25)+`<path d="M-60 500Q-10 540-30 516T74 516Q270 610 455 468M585 468 700 520M-20 556Q0 560 64 556Q270 640 468 518" fill="none" stroke="#2c5a52" stroke-width="3"/>`;
+ g+=`<path d="M-1600 ${base}H2600V900H-1600Z" fill="#0b211e"/>`;
+ FLOORS.forEach((f,i)=>{const w=f.items.length*W+22,x=f.x+66,y=base-(i+1)*H,[a,b,c]=col[f.part],on=f.items.map(t=>t.id&&isDone(t.id));
+  g+=`<g class="fl${i===sel?' sel':''}" data-f="${i}" tabindex="0" role="button" aria-label="${f.name}: ${f.q} ${on.filter(Boolean).length} of ${f.items.length} done" stroke="#0b1c19" stroke-width="3" stroke-linejoin="round">
+  <path d="M${x} ${y}l${D} ${-U}h${w}l${-D} ${U}z" fill="${c}"/><path d="M${x+w} ${y}l${D} ${-U}v${H}l${-D} ${U}z" fill="${b}"/><path class="front" d="M${x} ${y}h${w}v${H}h${-w}z" fill="${a}"/>`+
+  f.items.map((_,k)=>{const wx=x+15+k*W;return `<path d="M${wx} ${y+8}h36v20h-36z" fill="${on[k]?'#fff3b8':'#12302c'}"/>`+(on[k]?'':`<path d="M${wx+2} ${y+27}v-13h32" fill="none" stroke="#0b1c19" stroke-width="4"/>`)}).join('')+`</g>`});
+ // roof mast, doorway, and you
+ const tx=FLOORS[15].x+66+36,ty=base-16*H;
+ g+=`<path d="M${tx+14} ${ty-10}V${ty-58}M${tx+2} ${ty-40}H${tx+26}" stroke="#e6eddb" stroke-width="4"/><circle cx="${tx+14}" cy="${ty-60}" r="6" fill="#ef5a9f"/>`;
+ g+=`<path d="M70 706h20l-4-32q-6-10-12 0z" fill="#ff9b3d" stroke="#0b1c19" stroke-width="2.5"/><circle cx="80" cy="664" r="7" fill="#c07a4c" stroke="#0b1c19" stroke-width="2.5"/><path d="M90 690h12v13H90z" fill="#e6eddb" stroke="#0b1c19" stroke-width="2.5"/><path d="M-1600 706H2600" stroke="#0b1c19" stroke-width="4"/>`;
+ $('#tower').innerHTML=g};
+const pos=()=>{const l=S.last.id;return SECTIONS.includes(l)&&l};
+const label=id=>id==='verdict'?'The final decision':id==='background'?'The background':(ITEMS.indexOf(id)+1)+'. '+FLOORS[0].items[ITEMS.indexOf(id)].t;
+const groups=Object.entries(PART).map(([k,n])=>`<optgroup label="${n}">${FLOORS.map((f,i)=>f.part===k?`<option value="${i}">${i+1}. ${f.name}</option>`:'').join('')}</optgroup>`).join('');
+const panel=()=>{const f=FLOORS[sel],n=f.items.filter(i=>i.id&&isDone(i.id)).length,el=$('#floor'),built=sel===0,at=pos(),foc=document.activeElement?.id;el.style.setProperty('--c',`var(--${f.part})`);
+ const ar=d=>`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="${d}"/></svg>`;
+ el.innerHTML=`<div id="pick"><button id="prev" aria-label="Previous chapter"${sel?'':' disabled'}>${ar('M12 2 5 9l7 7')}</button><select id="chap" aria-label="Choose a chapter">${groups}</select><button id="next" aria-label="Next chapter"${sel<15?'':' disabled'}>${ar('M6 2l7 7-7 7')}</button></div>
+ <h2>${f.q}</h2><p>${built?(n?`${n} of 6 items done.`:'About 11 minutes.')+(at?` You stopped at ${at==='background'?'the background':at==='verdict'?'the final decision':'item '+(ITEMS.indexOf(at)+1)}.`:'')+' You can also open any item below, or tick its window to mark it done.':'This chapter has not been built yet. These are the items it will cover.'}</p>
+ <div class="acts">${built?(at?`<button class="btn" id="cont">Continue: ${label(at)}</button>`:'')+`<button class="btn${at?' alt':''}" id="start">Start from the beginning</button>`:`<button class="btn" id="first">${at?'Continue: '+label(at):'Go to chapter 1'}</button>`}</div><ul>`+
+ f.items.map((i,k)=>i.id?`<li><button class="tick" id="t-${i.id}" data-t="${i.id}" aria-pressed="${isDone(i.id)}" aria-label="Mark ${i.t} as done"><span class="win${isDone(i.id)?' on':''}"></span></button><a href="#${i.id}">${k+1}. ${i.t}${S.mark[i.id]?.on?'<span class="flag">Bookmarked</span>':''}</a></li>`:`<li><span><span class="win"></span>${i.t}</span></li>`).join('')+'</ul>'+
+ (built&&(n||at||Object.keys(S.ans).length)?'<button class="link" id="reset">Clear my progress and answers</button>':'');
+ $('#chap').value=sel; if(foc&&el.contains($('#'+foc)))$('#'+foc).focus({preventScroll:true})};
+$('#floor').addEventListener('change',e=>{if(e.target.id==='chap')pick(+e.target.value)});
+let sure=0;
+$('#floor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.id;
+ if(b.dataset.t){S.done[b.dataset.t]={on:!isDone(b.dataset.t),t:Date.now()};save();paint();$('#t-'+b.dataset.t).focus({preventScroll:true})}
+ else if(k==='prev')pick(sel-1);else if(k==='next')pick(sel+1);
+ else if(k==='start')go('chapter');
+ else if(k==='cont'||(k==='first'&&pos()))resume();
+ else if(k==='first')pick(0);
+ else if(k==='reset'){if(Date.now()-sure<5000){sure=0;wipe();paint()}else{sure=Date.now();b.textContent='Press again to clear everything'}}});
+const pick=(i,focus)=>{sel=i;tower();panel();if(focus)$(`[data-f="${i}"]`).focus()};
+$('#tower').addEventListener('click',e=>{const f=e.target.closest('.fl');if(!f)return;pick(+f.dataset.f);if(innerWidth<=600)$('#floor').scrollIntoView({block:'center'})});
+$('#tower').addEventListener('keydown',e=>{const f=e.target.closest('.fl');if(!f)return;const i=+f.dataset.f;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i,1)}
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();pick(Math.min(15,Math.max(0,i+(e.key==='ArrowUp'?1:-1))),1)}});
+
+/* ---------- questions ---------- */
+$$('.q').forEach(el=>{const k=el.dataset.q,q=Q[k];
+ el.innerHTML=`<h3 id="h-${k}">${q.q}</h3><div class="opts" role="group" aria-labelledby="h-${k}">${q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="why" aria-live="polite"></div>`;
+ el.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||S.ans[k])return;const t=Date.now();S.ans[k]={p:+b.dataset.i,t};if(ITEMS.includes(k))S.done[k]={t,on:true};save();paint()})});
+const quiz=()=>$$('.q').forEach(el=>{const k=el.dataset.q,q=Q[k],a=S.ans[k];if(el.dataset.s===String(a?.p))return;el.dataset.s=String(a?.p);
+ $$('.opts button',el).forEach((b,i)=>{b.disabled=!!a;b.className=a?(i===q.a?'right':i===a.p?'wrong':''):'';b.innerHTML=q.o[i]+(a&&i===a.p?`<small>${i===q.a?'Your answer, and the right one':'Your answer'}</small>`:a&&i===q.a?'<small>Best answer</small>':'')});
+ $('.why',el).innerHTML=a?q.why:''});
+
+/* ---------- chapter chrome ---------- */
+$('#strip').innerHTML=ITEMS.map((id,i)=>`<a href="#${id}" data-id="${id}" aria-label="${FLOORS[0].items[i].t}"><i>${i+1}</i></a>`).join('');
+ITEMS.forEach(id=>{const b=document.createElement('button');b.className='mark';b.dataset.id=id;b.innerHTML='<svg viewBox="0 0 28 40" width="28" height="40" aria-hidden="true"><path d="M3 3H25V36L14 27 3 36Z"/></svg>';
+ b.onclick=()=>{S.mark[id]={on:!S.mark[id]?.on,t:Date.now()};save();paint()};$('#'+id+' .top').append(b)});
+let now='';
+const chrome=()=>{$$('#strip a').forEach(a=>{a.classList.toggle('on',isDone(a.dataset.id));a.classList.toggle('now',a.dataset.id===now)});
+ $$('.mark').forEach(b=>{const on=!!S.mark[b.dataset.id]?.on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove bookmark':'Bookmark this item');b.title=on?'Remove bookmark':'Bookmark this item'});
+ $('#after').hidden=!S.ans.verdict;
+ $('#toc>div').innerHTML=`<a href="#chapter">Start of the chapter</a><a href="#background" class="${now==='background'?'cur':''}">The background</a>`+ITEMS.map(i=>`<a href="#${i}" class="${i===now?'cur':''}"><span class="win${isDone(i)?' on':''}"></span>${label(i)}</a>`).join('')+`<a href="#verdict" class="${now==='verdict'?'cur':''}">${label('verdict')}</a>`};
+const paint=()=>{chrome();quiz();if(!$('#home').hidden){tower();panel()}};
+
+/* ---------- views, resume, reading progress ---------- */
+let settling=0;
+const show=()=>{const h=location.hash.slice(1),inside=h==='chapter'||SECTIONS.includes(h);
+ $('#home').hidden=inside;$('#chapter').hidden=!inside;settling=Date.now()+500;paint();
+ if(SECTIONS.includes(h)){$('#'+h).scrollIntoView()}else scrollTo(0,0)};
+const go=h=>{if(location.hash.slice(1)===h)show();else location.hash=h};
+addEventListener('hashchange',show);
+// Continue returns to the same point inside the item, not just its heading
+const resume=()=>{const {id,f=0}=S.last;go(id);const y=()=>{const e=$('#'+id);scrollTo(0,e.getBoundingClientRect().top+scrollY-62+f*e.offsetHeight)};settling=Date.now()+900;setTimeout(y,60);setTimeout(y,350)};
+$('#toc').addEventListener('click',e=>{if(e.target.closest('a')){const a=e.target.closest('a').getAttribute('href').slice(1);$('#toc').open=false;if(a===location.hash.slice(1)){e.preventDefault();show()}}});
+addEventListener('click',e=>{if(!e.target.closest('#toc'))$('#toc').open=false});addEventListener('keydown',e=>{if(e.key==='Escape')$('#toc').open=false});
+addEventListener('visibilitychange',()=>{if(document.hidden)push()});
+$('#back').onclick=$('#home2').onclick=()=>go('building');
+const wipe=()=>{S={...blank(),reset:Date.now()};save()};
+$('#again').onclick=()=>{wipe();go('chapter');paint()};
+let since=0;
+const track=()=>{if($('#chapter').hidden||Date.now()<settling)return;
+ const mid=innerHeight*.45,cur=SECTIONS.find(id=>{const r=$('#'+id).getBoundingClientRect();return r.top<=mid&&r.bottom>mid})||'';
+ if(cur!==now){now=cur;since=Date.now();if(cur){S.last={id:cur,t:Date.now(),f:0};save()}chrome()}
+ if(cur){const e=$('#'+cur),f=Math.max(0,(62-e.getBoundingClientRect().top)/e.offsetHeight);if(Math.abs(f-(S.last.f||0))>.03||S.last.id!==cur){S.last={id:cur,t:Date.now(),f:+f.toFixed(3)};local()}}
+ // an item without a question lights up once you've spent time in it and reached its end
+ if(cur&&ITEMS.includes(cur)&&!Q[cur]&&!S.done[cur]&&Date.now()-since>5000&&$('#'+cur).getBoundingClientRect().bottom<innerHeight*1.15){S.done[cur]={t:Date.now(),on:true};save();chrome()}};
+$('#terms dl').innerHTML=TERMS.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+let raf;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(track)},{passive:true});setInterval(track,2000);
+show();
+const h0=location.hash.slice(1);if(SECTIONS.includes(h0))document.fonts?.ready.then(()=>{if(location.hash.slice(1)===h0&&Date.now()<settling+1500)$('#'+h0).scrollIntoView()});
+}
+</script>
+</body></html>
